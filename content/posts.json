@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-03-daily-eval-briefing-2026-12-03-corpus-stance-predictors-protocol-leak-contaminants-an",
+    "title": "Daily Eval Briefing 2026-12-03: Corpus Stance Predictors, Protocol Leak Contaminants, and Cross-Lingual Metric Validity",
+    "subtitle": "Same-day papers push evaluation quality toward measurable pretraining linkage and held-out protocol honesty rather than new scoreboards alone.",
+    "date": "2026-12-03",
+    "summary": "Coverage for 2026-12-03 is solid on methodology even though social-channel volume is thin. The strongest signal is protocol hygiene: a paired eye-tracking evaluation study shows how reader- and question-level response reuse can inflate reported comprehension prediction when holdout design is loose. VALIGN adds a complementary validity claim by tying multilingual value-response distributions to measured pretraining corpus stance, not only to question text. Parallel releases stress measurement instrument transfer (Coh-Metrix for German) and a practical VLM code-edit harness (UI-Redline-bench). Together they argue that today’s useful eval work is less about leaderboard novelty and more about what is held out, what is measured in the training corpus, and whether scoring assumptions are stated tightly enough to survive formal or cross-lingual reuse.",
+    "key_takeaways": [
+      "Treat response-level reuse across the same reader or same question as a leakage channel: holdouts that look clean at the trial level can still leak correctness information into reported metrics.",
+      "Value and preference benchmarks should report corpus-conditioned stance predictors where possible; VALIGN’s cross-fitted R² lift from 0.389 to 0.619 is a concrete case that model behavior is not explained by prompts alone.",
+      "Cross-lingual metric ports need validity and comparability audits, not translation of index names; Coh-Metrix-for-German is a template for documenting divergence before using indices as transfer benchmarks.",
+      "New visual instruction benches such as UI-Redline-bench should publish harness, mark ontology, and scoring rules with the same rigor as text suites, or VLM comparisons will not be reproducible across labs.",
+      "Formal or Lean-checked evaluation claims still fail if theorem statements omit the assumptions the proof already used; write assumptions into the scored artifact, not only into narrative methods sections."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-03T14:32:42.203635+00:00",
+    "post_path": "content/posts/2026-12-03-daily-eval-briefing-2026-12-03-corpus-stance-predictors-protocol-leak-contaminants-an.json"
+  },
+  {
     "slug": "2026-11-27-daily-eval-briefing-2026-11-27-thin-same-day-signal-deterministic-spatial-benches-and",
     "title": "Daily Eval Briefing 2026-11-27: Thin Same-Day Signal, Deterministic Spatial Benches, and Short-Benchmark Validity",
     "subtitle": "With almost no 2026-11-27-native eval news, the freshest usable signal is ZipGate’s deterministic lattice protocol and caution about throughput claims built on short benchmarks.",
