@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-06-daily-eval-briefing-2026-12-06-thin-same-day-signal-code-graded-domain-benches-and-in",
+    "title": "Daily Eval Briefing 2026-12-06: Thin Same-Day Signal, Code-Graded Domain Benches, and Inspect Harness Footguns",
+    "subtitle": "With almost no same-day releases, the freshest signal is that objective graders and harness semantics—not leaderboard theater—are what still move evaluation quality.",
+    "date": "2026-12-06",
+    "summary": "Same-day coverage for 2026-12-06 is thin: the publishable set is dominated by late 2026-12-05 and soft-window 2026-12-04 items rather than new December 6 releases. The clearest evaluation-quality signal is D20 Bench, a Show HN code-graded benchmark for LLMs acting as 5E game masters, which pushes domain evaluation toward deterministic grading instead of unconstrained preference judging. In parallel, an Inspect AI Anthropic provider fix on 2026-12-05 corrects refusal-hint fallback-model suggestions that could diverge from the requested model, a small but high-leverage harness change for reproducibility. From 2026-12-04, a SWE-benchmark trust piece and a Qwen serving comparison on one H200 across vLLM and SGLang reinforce the same lesson: reported scores remain fragile when task validity, harness defaults, and runtime stacks are underspecified. Researchers and infra teams should treat today’s thin slate as a reminder to harden grading contracts and log provider behavior, not as a quiet day for methodology risk.",
+    "key_takeaways": [
+      "Treat 2026-12-06 as a thin same-day day: prioritize Dec 5–4 items explicitly and avoid narrating them as fresh December 6 launches.",
+      "D20 Bench’s code-graded GM setup is useful as a validity pattern—objective checkers beat free-form LLM judges when game rules and state transitions are checkable.",
+      "Inspect’s 2026-12-05 Anthropic refusal-hint fix shows that provider UX copy can become an evaluation confound if it steers fallbacks away from the requested model.",
+      "The 2026-12-04 SWE-benchmark trust article remains actionable: agentic coding scores measure harnessed task completion, not end-to-end engineering judgment or production reliability.",
+      "Single-GPU serving comparisons (Qwen4-35B-A3B vs Qwen3.8-27B on one H200 via vLLM/SGLang, 2026-12-04) are infra benchmarks, not capability benches—quote runtime stack, batching, and precision before treating deltas as model quality."
+    ],
+    "source_count": 13,
+    "model": "grok-4.5",
+    "created_at": "2026-12-05T21:44:02.587345+00:00",
+    "post_path": "content/posts/2026-12-06-daily-eval-briefing-2026-12-06-thin-same-day-signal-code-graded-domain-benches-and-in.json"
+  },
+  {
     "slug": "2026-12-05-daily-eval-briefing-2026-12-05-thin-same-day-signal-swe-bench-trust-limits-and-inspec",
     "title": "Daily Eval Briefing 2026-12-05: Thin Same-Day Signal, SWE-Bench Trust Limits, and Inspect Retry Hardening",
     "subtitle": "Fresh coverage clusters on Dec 4 around what software-agent benches can and cannot certify, plus a harness change that breaks credential-bearing eval retries.",
