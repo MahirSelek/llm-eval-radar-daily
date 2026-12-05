@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-05-daily-eval-briefing-2026-12-05-thin-same-day-signal-swe-bench-trust-limits-and-inspec",
+    "title": "Daily Eval Briefing 2026-12-05: Thin Same-Day Signal, SWE-Bench Trust Limits, and Inspect Retry Hardening",
+    "subtitle": "Fresh coverage clusters on Dec 4 around what software-agent benches can and cannot certify, plus a harness change that breaks credential-bearing eval retries.",
+    "date": "2026-12-05",
+    "summary": "Same-day publishable signal for 2026-12-05 is thin; the strongest evaluation-relevant items land on 2026-12-04 within the freshness window. Two Hacker News–linked pieces push competing readings of SWE-bench style agent evaluation: one argues for verify-to-trust limits on what agentic coding benches actually certify, while another reports a 1.7× verified-fixes-per-dollar claim for Claude Code with Agent OS on SWE-bench Verified. In parallel, Inspect AI v0.3.295 introduces a breaking change that refuses eval_retry() when logs previously held credentials in headers, model args, or base URLs, tightening reproducibility hygiene at the cost of silent retry continuity. Together these items matter less as product news and more as methodology pressure: cost-normalized agent scores, verification definitions, and harness config redaction all reshape comparability for researchers and infra teams. Off-topic or future-dated bibliographic hits in the feed should not be treated as today’s evaluation news.",
+    "key_takeaways": [
+      "Treat Dec 5 as a thin same-day day and anchor claims to 2026-12-04 SWE-bench and Inspect items rather than inventing a denser slate.",
+      "SWE-bench Verified results remain sensitive to harness, verification definition, and cost accounting; headline multipliers need protocol disclosure before ranking use.",
+      "Inspect v0.3.295 makes credential-bearing retry from logs a hard failure mode—reproducibility now requires re-supplying secrets via extra_headers, model_args, or model_roles.",
+      "Compare agent claims on verified-fix rate, dollar efficiency, and what the bench does not measure (long-horizon product work, ambiguous specs, non-PR workflows).",
+      "Do not fold future-dated OpenAlex records or unrelated app-audit posts into LLM evaluation conclusions for this briefing cycle."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-05T02:16:41.360481+00:00",
+    "post_path": "content/posts/2026-12-05-daily-eval-briefing-2026-12-05-thin-same-day-signal-swe-bench-trust-limits-and-inspec.json"
+  },
+  {
     "slug": "2026-12-04-daily-eval-briefing-2026-12-04-evolving-agent-benchmarks-contamination-aware-rsi-gate",
     "title": "Daily Eval Briefing 2026-12-04: Evolving Agent Benchmarks, Contamination-Aware RSI Gates, and Uniform IF Verifiers",
     "subtitle": "Same-day coverage is thin on academic drops, but Dec 3–4 items converge on living eval data, leakage-resistant self-improvement scoring, and comparable instruction-following harnesses.",

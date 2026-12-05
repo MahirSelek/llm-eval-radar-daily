@@ -1,0 +1,111 @@
+{
+  "slug": "2026-12-05-daily-eval-briefing-2026-12-05-thin-same-day-signal-swe-bench-trust-limits-and-inspec",
+  "date": "2026-12-05",
+  "created_at": "2026-12-05T02:16:41.360481+00:00",
+  "title": "Daily Eval Briefing 2026-12-05: Thin Same-Day Signal, SWE-Bench Trust Limits, and Inspect Retry Hardening",
+  "subtitle": "Fresh coverage clusters on Dec 4 around what software-agent benches can and cannot certify, plus a harness change that breaks credential-bearing eval retries.",
+  "summary": "Same-day publishable signal for 2026-12-05 is thin; the strongest evaluation-relevant items land on 2026-12-04 within the freshness window. Two Hacker News–linked pieces push competing readings of SWE-bench style agent evaluation: one argues for verify-to-trust limits on what agentic coding benches actually certify, while another reports a 1.7× verified-fixes-per-dollar claim for Claude Code with Agent OS on SWE-bench Verified. In parallel, Inspect AI v0.3.295 introduces a breaking change that refuses eval_retry() when logs previously held credentials in headers, model args, or base URLs, tightening reproducibility hygiene at the cost of silent retry continuity. Together these items matter less as product news and more as methodology pressure: cost-normalized agent scores, verification definitions, and harness config redaction all reshape comparability for researchers and infra teams. Off-topic or future-dated bibliographic hits in the feed should not be treated as today’s evaluation news.",
+  "key_takeaways": [
+    "Treat Dec 5 as a thin same-day day and anchor claims to 2026-12-04 SWE-bench and Inspect items rather than inventing a denser slate.",
+    "SWE-bench Verified results remain sensitive to harness, verification definition, and cost accounting; headline multipliers need protocol disclosure before ranking use.",
+    "Inspect v0.3.295 makes credential-bearing retry from logs a hard failure mode—reproducibility now requires re-supplying secrets via extra_headers, model_args, or model_roles.",
+    "Compare agent claims on verified-fix rate, dollar efficiency, and what the bench does not measure (long-horizon product work, ambiguous specs, non-PR workflows).",
+    "Do not fold future-dated OpenAlex records or unrelated app-audit posts into LLM evaluation conclusions for this briefing cycle."
+  ],
+  "body_en": "Official daily briefing for 2026-12-05 (Europe/Istanbul). Publishable same-day coverage is thin: the evaluation-meaningful cluster sits on 2026-12-04, inside the prefer-today-then-last-36h window. That is enough to brief stakeholders on methodology, not enough to invent a broader news day. The useful signal is concentrated in three places—what SWE-style agent benches certify, how cost-normalized Verified scores are being claimed, and how Inspect’s retry path just changed around credential redaction.\n\nStart with the framing piece linked from Hacker News on 2026-12-04: “What SWE benchmarks tell us about agentic development, and what they don't” (cohesive.sh). Even with minimal HN engagement in the provided snapshot, the topic is central to evaluation quality. Software-engineering agent benches, especially SWE-bench and its Verified subset, have become the default public yardstick for coding agents. They are strong at a narrow claim: can an agent produce patches that pass a repository’s tests under a defined harness? They are weak at adjacent claims that product and research teams often smuggle in—end-to-end product judgment, ambiguous requirements, multi-day refactors, organizational process, and trust under distribution shift. The verify-to-trust framing matters because many stakeholder readouts still collapse “passed Verified tasks” into “ready for unsupervised agentic development.” Methodologically, that collapse is the contamination of narrative over measurement. For researchers, the corrective is to separate (1) task success under the published protocol, (2) verification strength of that protocol, and (3) transfer claims outside the bench. For infra teams, the corrective is to refuse leaderboard-only gates for deployment readiness.\n\nThe second 2026-12-04 Hacker News item reports a concrete efficiency claim: “Claude Code with Agent OS: 1.7× verified fixes per dollar on SWE-bench Verified” (ekamyth.ai). This is the complementary pressure to the limits essay. Where the first piece warns about over-interpretation, the second shows how the field now competes on normalized economic efficiency, not only raw solve rate. That shift is evaluation-relevant in two ways. First, cost-per-verified-fix is a more honest infra metric than accuracy alone when model, tool loop, and retry policy dominate spend. Second, every multiplier inherits the same validity constraints as the underlying bench: which Verified split, which harness version, what counts as a verified fix, whether failed attempts are included in the denominator, and whether scaffolding changes are disclosed as part of the system under test. Without those protocol fields, 1.7× is a marketing-shaped number rather than a comparable eval result. Practically, teams should require a methods block next to any Verified efficiency claim: model identity, agent scaffold, max turns or dollars, patch application path, and exact scorer. Cross-reading the two Dec 4 items is the point of today’s briefing: one says do not overclaim what SWE benches measure; the other shows why people will keep optimizing them aggressively. Both are true. The research risk is optimizing for Verified dollars while silently changing harness semantics; the infra risk is adopting scaffolds because they move a public score without matching internal task distributions.\n\nThe third freshness-window item is operational and under-discussed relative to blog claims: UKGovernmentBEIS/inspect_ai release v0.3.295 on 2026-12-04. The breaking change is precise. eval_retry() now refuses a log whose evaluated model, role model, or eval config held a credential in a request header, a model arg, or a base URL, because the log no longer records that secret material. This includes headers set by the task’s own config. Retries must re-pass values through extra_headers, model_args, or model_roles (noted as added in the release notes’ #6876 path); a log with a redacted base URL cannot be retried. That is a harness hygiene win and a reproducibility friction at once. From an evaluation-quality lens, redacting credentials from logs reduces leakage of secrets into shared artifacts, CI caches, and published run packages—an underappreciated contamination class that is not training-data leakage but operational leakage that can invalidate audits and create unsafe sharing. From a comparability lens, silent retry used to paper over incomplete provenance; refusing retry forces operators to reconstruct the true runtime configuration. Teams that treat “rerun from log” as the reproducibility contract must update playbooks now: store non-secret config in logs, inject secrets at retry time, and document that redacted-base-URL runs are terminal for automatic retry. The release also continues analysis-surface work (for example, dataframe columns for sentinel behavior) and scoring API evolution, but the credential-retry break is the change that affects cross-lab comparability this week: two labs can no longer assume identical retry semantics across 0.3.294 and 0.3.295 when secrets were previously embedded in logged config.\n\nWhat not to elevate. The feed also includes an indie-launch audit of Show HN apps (llms.txt / DMARC rates) dated 2026-12-04; it is useful for web-ops hygiene, not for LLM benchmark validity, judge reliability, or agent harness design, so it stays out of the evaluation thesis. Several OpenAlex-linked records appear with 2027 dates and topics ranging from GPU compiler regressions and MCDM ranking robustness to RAG campus chatbots, landslide susceptibility, air-gapped LLM defense frameworks, and synthetic driving validation. Those are not treated here as 2026-12-05 evaluation news. Even where a title brushes LLM security or controlled synthetic evaluation, the briefing rule is strict: do not invent same-day events, and do not launder future-dated or off-focus bibliographic hits into today’s claim set. If later cycles surface primary texts with clear LLM-eval methodology contributions inside the freshness policy, they can be promoted then.\n\nSynthesis for researchers. Today’s actionable story is a three-way tension among measurement limits, efficiency competition, and harness provenance. SWE-bench Verified remains a high-signal but incomplete certificate for agentic coding. Efficiency claims on that certificate are increasingly the public language of progress, which raises the bar for protocol disclosure. Harness maintainers are simultaneously tightening secret handling in ways that change who can reproduce whom. A clean internal standard for the next week would be: publish Verified runs with harness pin and cost ledger; separate “verified patch success” from “agent readiness”; and treat Inspect retry failures after upgrade as expected contract changes rather than flaky infra.\n\nSynthesis for infra teams. Pin Inspect at an explicit version in eval CI, update retry wrappers to supply credentials out-of-band, and reject agent vendor claims that quote SWE-bench Verified multipliers without harness and cost definitions. If you maintain private agent benches, borrow the verify-to-trust discipline: decide which properties your scorer actually verifies, and stop using public SWE numbers as a proxy for those properties. Thin same-day coverage does not mean no decision pressure; it means the pressure is concentrated on interpretation quality and harness contract drift rather than on a flood of new datasets.\n\nBottom line for 2026-12-05: explicitly thin same-day slate; strongest technical evaluation signal is Dec 4’s pairing of SWE-bench trust limits with a cost-normalized Verified claim, plus Inspect v0.3.295’s breaking refusal of credentialed log retries. That combination is enough to update reading guidelines and CI retry policy, and not enough to declare a broader paradigm shift beyond what these sources support.",
+  "methodology_risks": "Comparability risk is highest around SWE-bench Verified efficiency claims. Solve rate, verified-fix definition, harness version, retry policy, and dollar accounting can each move a “1.7×” style multiplier without any change in underlying model competence. Cross-paper or cross-vendor ranking without those fields is unsafe. The Dec 4 limits essay is a reminder that even perfectly comparable Verified scores still do not validate long-horizon product agency, so external validity remains a separate claim that needs separate evidence.\n\nLeakage and provenance risk sits in the Inspect v0.3.295 retry break. Redacting credentials from logs reduces secret leakage into shared eval artifacts, which is good security and good audit hygiene. It also means historical logs are no longer self-sufficient reproduction packages when secrets lived in headers, model args, task config, or base URLs. Labs that previously shared logs as the reproducibility unit must now share a split contract: redacted logs plus a secrets injection path. Failure to adapt will look like irreproducibility when it is actually a deliberate harness policy change.\n\nJudge and scorer drift are secondary in this thin cycle because the freshest items are protocol- and harness-centric rather than LLM-as-judge papers. Still, agent coding benches often mix unit-test oracles with human or model review around patch acceptance; any scaffold that changes how “verified” is assigned can induce silent scorer drift. Until vendors publish scorer and harness pins beside cost claims, treat leaderboard movement as non-comparable by default.",
+  "tags": [
+    "evaluation",
+    "benchmark",
+    "llm-as-a-judge",
+    "swe-bench",
+    "inspect-ai",
+    "reproducibility",
+    "harness",
+    "contamination"
+  ],
+  "sources": [
+    {
+      "title": "Claude Code with Agent OS: 1.7× verified fixes per dollar on SWE-bench Verified",
+      "url": "https://ekamyth.ai/blog/claude-code-on-swe-bench-with-agent-os",
+      "source": "hackernews"
+    },
+    {
+      "title": "What SWE benchmarks tell us about agentic development, and what they don't",
+      "url": "https://cohesive.sh/library/articles/verify-to-trust/",
+      "source": "hackernews"
+    },
+    {
+      "title": "[release] UKGovernmentBEIS/inspect_ai: v0.3.295",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/releases/tag/0.3.295",
+      "source": "github"
+    },
+    {
+      "title": "Finding Performance Regressions in GPU Compilers",
+      "url": "https://doi.org/10.1145/3845814.3850066",
+      "source": "openalex"
+    },
+    {
+      "title": "Benchmarking Aggregation-Based MCDM Methods: A Comparative Analysis of Ranking Consistency, Stability, and Robustness",
+      "url": "https://doi.org/10.67449/jodesma.v1i2.9",
+      "source": "openalex"
+    },
+    {
+      "title": "Retrieval-Augmented Generation Chatbot for Academic Information Services Using GROQ API",
+      "url": "https://doi.org/10.37373/tekno.v14i1.2526",
+      "source": "openalex"
+    },
+    {
+      "title": "Seismic–Tectonic Predictors of Landslide Susceptibility in the Western Himalayas: A Spatially Validated Machine Learning Assessment",
+      "url": "https://doi.org/10.70425/rml.202701.54",
+      "source": "openalex"
+    },
+    {
+      "title": "Intelligent Multilayer Defense-in-Depth Framework for Securing Local LLMs in Air-Gapped Networks",
+      "url": "https://doi.org/10.32604/cmc.2026.090355",
+      "source": "openalex"
+    },
+    {
+      "title": "Evidence-Grounded Multimodal Semantic Driving (EGMS-Drive): Controlled Synthetic Mechanism Evaluation and Power-Informed Safety Validation Planning for Mixed-Traffic Driving",
+      "url": "https://doi.org/10.32604/cmc.2026.089282",
+      "source": "openalex"
+    },
+    {
+      "title": "Audit of 100 Show HN apps: 36% have /llms.txt, only 23% enforce DMARC",
+      "url": "https://zcoldwater.github.io/launch-audit-reports/indie-launch-benchmark-2026/",
+      "source": "hackernews"
+    },
+    {
+      "title": "[commit] UKGovernmentBEIS/inspect_ai: docs: fix the Llama-cpp-python spelling in the model providers table (#6982)",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/commit/987f9fa436f64ffb04e986fc805584c29204acd8",
+      "source": "github"
+    },
+    {
+      "title": "FonBench: A Tone-Aware Benchmark for Fongbe Speech Recognition",
+      "url": "https://arxiv.org/abs/2612.04743",
+      "source": "rss/arxiv-cscl-rss"
+    },
+    {
+      "title": "Romanized Hindi Reveals a Model-Dependent Safety Asymmetry in Open-Weight Language Models",
+      "url": "https://arxiv.org/abs/2612.05046",
+      "source": "rss/arxiv-cscl-rss"
+    },
+    {
+      "title": "Benchmarks that keep pace: building evaluation data for an AI agent that keeps evolving",
+      "url": "https://medium.com/@CommBankTechnology/benchmarks-that-keep-pace-building-evaluation-data-for-an-ai-agent-that-keeps-evolving-956d05ca4880?source=rss------ai_evaluation-5",
+      "source": "rss/medium-ai-evaluation"
+    },
+    {
+      "title": "Qwen4-35B-A3B vs. Qwen3.8-27B on one H200: vLLM and SGLang, benchmarked",
+      "url": "https://gurubase.io/blog/2026/qwen4-35b-a3b-vs-qwen3-8-27b-h200-vllm-sglang-benchmark/",
+      "source": "hackernews"
+    },
+    {
+      "title": "Rethinking Text Simplification Evaluation as Preference Learning",
+      "url": "https://arxiv.org/abs/2612.06254v1",
+      "source": "arxiv"
+    }
+  ],
+  "model": "grok-4.5",
+  "requested_model": "grok-4.5"
+}
