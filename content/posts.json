@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-07-daily-eval-briefing-2026-12-07-thin-same-day-signal-silent-instruction-overrides-live",
+    "title": "Daily Eval Briefing 2026-12-07: Thin Same-Day Signal, Silent Instruction Overrides, Live CRM Harnesses, and Subversion-Aware Safety Benches",
+    "subtitle": "Fresh coverage clusters on Dec 6 around instruction-hierarchy stress tests, production CRM evaluation, and agentic evaluation-awareness benchmarks rather than new same-day releases.",
+    "date": "2026-12-07",
+    "summary": "Same-day publishable signal for 2026-12-07 is thin. The strongest evaluation-relevant items landed on 2026-12-06 and center on three methodological pressures: silent instruction-override probes across many models, live CRM evaluation under real product constraints, and safety benches that target scheming and evaluation awareness. Together they push the field away from static leaderboard snapshots toward protocol-defined hierarchy tests, harness-bound production scoring, and contamination-sensitive behavioral suites. Ranking-consistency work on aggregation methods and controlled synthetic mechanism evaluation appear in adjacent literature, but they are not same-day LLM-eval news and should be treated as methodological backdrop only. For researchers and infra teams, the practical implication is clear: comparability now depends as much on instruction precedence, deployment harness, and eval-awareness controls as on task accuracy itself.",
+    "key_takeaways": [
+      "Treat silent system/user instruction conflicts as a first-class reliability surface: multi-model override suites expose hierarchy failures that standard QA benches miss.",
+      "Production CRM evaluations are harness-bound; scores without workflow context, tool permissions, and latency/cost gates are not transferable across teams.",
+      "Safety benches that claim scheming or evaluation-awareness detection need explicit contamination and probe-leakage controls, or they become self-defeating once models train on the suite.",
+      "Aggregation and ranking-stability methods matter for judge ensembles, but transferring MCDM robustness claims into LLM scoring requires task-specific calibration, not method name-dropping.",
+      "With thin same-day volume, prioritize protocol documentation over novelty: publish prompt hierarchy, harness diffs, and awareness-mitigation steps before claiming a new frontier signal."
+    ],
+    "source_count": 15,
+    "model": "grok-4.5",
+    "created_at": "2026-12-06T21:38:26.116339+00:00",
+    "post_path": "content/posts/2026-12-07-daily-eval-briefing-2026-12-07-thin-same-day-signal-silent-instruction-overrides-live.json"
+  },
+  {
     "slug": "2026-12-06-daily-eval-briefing-2026-12-06-thin-same-day-signal-code-graded-domain-benches-and-in",
     "title": "Daily Eval Briefing 2026-12-06: Thin Same-Day Signal, Code-Graded Domain Benches, and Inspect Harness Footguns",
     "subtitle": "With almost no same-day releases, the freshest signal is that objective graders and harness semantics—not leaderboard theater—are what still move evaluation quality.",
