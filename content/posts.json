@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-09-daily-eval-briefing-2026-12-09-thin-same-day-signal-inspect-harness-breaks-and-llm-ju",
+    "title": "Daily Eval Briefing 2026-12-09: Thin Same-Day Signal, Inspect Harness Breaks, and LLM-Judge Trust Limits",
+    "subtitle": "Fresh eval signal clusters on Dec 8 harness contract changes and renewed skepticism toward uncalibrated LLM-as-judge pipelines.",
+    "date": "2026-12-09",
+    "summary": "Same-day coverage for 2026-12-09 is thin: no publishable eval items dated today itself appear in the feed. The actionable signal sits in the prior 36-hour window, led by Inspect AI v0.3.296 (2026-12-08), which introduces breaking harness contracts around cost-limit usage reporting, solver decoration, and transformer_lens provider requirements. A same-window Medium piece, Can We Trust LLMs to Evaluate Other LLMs? (2026-12-08), restates a core validity claim: substituting one model as scorer does not make evaluation objective. An Ask HN thread from the same day asks how new LLM benchmarks can be funded, underscoring that benchmark sustainability is now a methods problem as much as a research one. Together these items push teams to treat harness upgrades as score-changing events, to demand calibration evidence for judge pipelines, and to separate headline rankings from reproducible protocol state.",
+    "key_takeaways": [
+      "Treat Inspect AI 0.3.296 as a comparability break: samples under cost limits can now fail when providers omit usage, so re-run baselines after upgrade rather than splicing scores across versions.",
+      "Require explicit @solver or @agent decoration for --solver / SolverSpec paths; undecorated agent functions are no longer bridged, which can silently drop or reshape agent evals if ignored.",
+      "Do not treat LLM-as-judge setups as objective by default; demand agreement metrics, prompt freeze, and human spot-checks before using judge scores as release gates.",
+      "Benchmark funding scarcity (Ask HN, 2026-12-08) raises leakage and maintenance risk: underfunded suites age into contaminated or unreproducible artifacts faster than leaderboards admit.",
+      "When same-day primary literature is thin, prioritize harness and judge-protocol deltas over future-dated topical papers that do not change eval practice today."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-09T03:16:44.697358+00:00",
+    "post_path": "content/posts/2026-12-09-daily-eval-briefing-2026-12-09-thin-same-day-signal-inspect-harness-breaks-and-llm-ju.json"
+  },
+  {
     "slug": "2026-12-08-daily-eval-briefing-2026-12-08-thin-same-day-signal-live-memory-hard-qa-and-harness-t",
     "title": "Daily Eval Briefing 2026-12-08: Thin Same-Day Signal, Live Memory-Hard QA, and Harness Tokenization Drift",
     "subtitle": "Same-day publishable eval news is thin; the actionable signal is LiveQA’s anti-memorization design plus a silent BOS insertion fix in lm-evaluation-harness.",
