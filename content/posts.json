@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-10-daily-eval-briefing-2026-12-10-thin-same-day-signal-finite-sample-arena-limits-and-in",
+    "title": "Daily Eval Briefing 2026-12-10: Thin Same-Day Signal, Finite-Sample Arena Limits, and Inspect Harness Breaks",
+    "subtitle": "Same-day publishable coverage is thin; the sharpest evaluation shift sits in Dec 9 clone-invariance theory and Inspect dataset/retry constraints.",
+    "date": "2026-12-10",
+    "summary": "Same-day coverage for 2026-12-10 is thin: the clearest same-day item is a MindzEval text-to-SQL case study on BIRD, not a frontier methodology release. The strongest evaluation signal in the freshness window is the December 9 arXiv paper on finite-sample limits of clone-invariant game-theoretic ratings, which shows that exact clone invariance under complete information does not yield statistical clone robustness under pairwise noise. In parallel, Inspect AI 0.3.297 (December 9) introduces breaking dataset FieldSpec and media-path rules plus retry refusals when credential-bearing base URLs are redacted in logs, which directly affects harness comparability and rerun discipline. A Show HN Paper Trail page (December 9) advertises an open benchmark across 19 LLMs, harnesses, and context layers, useful as a harness-sensitivity surface rather than a settled leaderboard. Together these items push teams to treat arena estimators, agent harnesses, and SQL eval runners as first-class validity objects, not interchangeable score pipes.",
+    "key_takeaways": [
+      "Treat clone-invariant arena methods as theoretically attractive but finite-sample fragile: demand sample-size diagnostics before trusting clone-robust claims.",
+      "Re-audit Inspect pipelines after 0.3.297: explicit FieldSpec mapping, in-directory media only, and no blind eval_retry on redacted credential URLs.",
+      "Read Paper Trail as a harness/context ablation suite, not as a single-number model ranking.",
+      "Use the MindzEval/BIRD case study as a same-day reminder that text-to-SQL claims need fixed schema, execution grader, and harness version pins.",
+      "When same-day signal is thin, prioritize methodology constraints over novelty marketing and date-stamp every non-today item used in briefings."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-10T07:22:28.959485+00:00",
+    "post_path": "content/posts/2026-12-10-daily-eval-briefing-2026-12-10-thin-same-day-signal-finite-sample-arena-limits-and-in.json"
+  },
+  {
     "slug": "2026-12-09-daily-eval-briefing-2026-12-09-thin-same-day-signal-inspect-harness-breaks-and-llm-ju",
     "title": "Daily Eval Briefing 2026-12-09: Thin Same-Day Signal, Inspect Harness Breaks, and LLM-Judge Trust Limits",
     "subtitle": "Fresh eval signal clusters on Dec 8 harness contract changes and renewed skepticism toward uncalibrated LLM-as-judge pipelines.",
