@@ -1,0 +1,111 @@
+{
+  "slug": "2026-12-11-daily-eval-briefing-2026-12-11-thin-same-day-signal-swe-bench-score-claims-and-determ",
+  "date": "2026-12-11",
+  "created_at": "2026-12-11T01:08:33.843262+00:00",
+  "title": "Daily Eval Briefing 2026-12-11: Thin Same-Day Signal, SWE-Bench Score Claims, and Deterministic Agent Harnesses",
+  "subtitle": "With almost no same-day primary releases, the freshest eval signal is score-claim discipline, live-topic monitoring, and small deterministic agent kits.",
+  "summary": "Same-day coverage for 2026-12-11 is thin. The usable technical signal sits in late-2026-12-10 items still inside the freshness window: a diffusion coding model claiming 61.1% on SWE-bench Verified, an open catalog of roughly 1,300 AI benchmarks, a live web-topic monitoring benchmark, and a free deterministic-first agent eval kit. Together they push the same quality questions that matter for researchers and infra teams: whether headline scores are harness-comparable, whether benchmark inventories improve selection or just amplify stale suites, and whether small deterministic harnesses can catch regressions before LLM-judge noise dominates. Adjacent OpenAlex work on ranking robustness and controlled synthetic mechanism evaluation adds methodological texture but should not be read as same-day LLM-eval news. The practical takeaway is conservative: treat single-number coding claims as protocol-bound, prefer live monitors with explicit freshness and leakage controls, and keep agent regression gates deterministic-first.",
+  "key_takeaways": [
+    "Treat the ZAYA1.5 SWE-bench Verified 61.1% claim (2026-12-10) as harness-specific until scaffold, patch format, retries, and decoding settings are locked for replication.",
+    "Use large benchmark catalogs such as the FrontierMiningLab list as discovery aids, not as validity certificates; prioritize suites with contamination audits and frozen protocols.",
+    "Live topic monitors (Needle) only improve evaluation quality if crawl windows, ground-truth refresh, and answer-key drift are versioned and reported.",
+    "Deterministic-first agent kits with tiny case sets are better CI smoke tests than judge-heavy leaderboards for early harness breakage detection.",
+    "Ranking-consistency and controlled-synthetic evaluation papers remain useful analogs for judge aggregation and mechanism stress tests, even when they are not same-day LLM releases."
+  ],
+  "body_en": "Same-day publishable coverage for 2026-12-11 is thin. Almost none of the provided items carry a 2026-12-11 timestamp; the freshest evaluation-relevant material clusters on 2026-12-10 and therefore sits inside the prefer-today-then-last-36h window rather than as true same-day news. That constraint should shape how teams brief stakeholders: this is a protocol-and-comparability day, not a day of major new leaderboard resets.\n\nThe strongest public claim in the window is Zyphra’s ZAYA1.5-8B-Diffusion note, surfaced on Hacker News on 2026-12-10, advertising 61.1% on SWE-bench Verified with 2.1x faster decoding. For evaluation leads, the interesting part is not the headline percentage itself but what must be true before that percentage is actionable. SWE-bench Verified is already a filtered slice of a high-contamination-risk family; score movement without a locked harness is still hard to interpret. Teams should ask whether the reported run matches common community scaffolds or a custom agent loop, whether edit format and test execution are identical to prior baselines, how many attempts and temperature settings were used, and whether decoding-speed claims interact with those settings. A faster decoder that changes sampling behavior can look like a capability jump when it is partly a protocol shift. Until those details are pinned, infra teams should log the result as a candidate signal and schedule a same-harness re-run rather than update internal coding scorecards.\n\nA second 2026-12-10 Hacker News item points to FrontierMiningLab’s open database of roughly 1,300 AI benchmarks spanning LLMs, agents, and robots. Catalog scale is useful for discovery and for spotting overconcentration on a few celebrity suites, but inventory size is not evaluation quality. The practical risk is selection bias dressed up as completeness: teams pick the suite where their model looks strongest, or they inherit outdated tasks whose answer keys have leaked into pretraining. The right use of such a catalog is operational. Maintain an internal allowlist with fields for contamination status, last protocol freeze date, judge type, and whether human baselines still hold. Treat the public list as a map, then force every adopted benchmark through a short validity checklist before it enters release gates.\n\nNeedle Live Monitors, also posted as Show HN on 2026-12-10, targets a different failure mode: stale static QA against a moving web. Real-time topic tracking is attractive for news, policy, and product-support agents, but live benchmarks introduce their own leakage and comparability problems. If the monitor scrapes public pages that models can also browse during evaluation, the task collapses into open-book retrieval rather than durable understanding. If ground truth updates continuously without snapshot IDs, two labs can report incompatible scores for the same model on the same calendar day. The evaluation lesson is to demand versioned corpora, crawl timestamps, and a clear statement of whether tools are allowed. Without those, live monitors improve marketing freshness more than scientific comparability.\n\nThe Hugging Face Forums post from 2026-12-10 on Agent Eval Harness Lite is the most directly useful infra signal in the set. A free 10-case deterministic-first agent kit will not replace large agent arenas, and it should not pretend to. Its value is regression sensitivity under low noise. Deterministic scorers catch broken tool schemas, path assumptions, and non-idempotent side effects before expensive multi-trial judge pipelines obscure the failure. For platform teams, the correct placement is early in CI: run the tiny deterministic pack on every harness change, then escalate to broader suites only if smoke tests pass. Ten cases are enough to detect many harness breaks and nowhere near enough to rank models. That distinction should be explicit in dashboards so stakeholders do not over-read a green smoke test as capability parity.\n\nThe remaining OpenAlex items are weaker as same-day LLM-eval news and several carry future-dated publication stamps, so they should be handled as methodological adjacency rather than breaking coverage. Benchmarking aggregation-based MCDM methods on ranking consistency, stability, and robustness is still relevant to judge pipelines: whenever labs average or vote across criteria, small changes in aggregation can reorder systems even when raw evidence is unchanged. That is a reminder to freeze aggregation formulas, report sensitivity under criterion perturbation, and avoid silent reweighting between leaderboard refreshes. EGMS-Drive’s framing around controlled synthetic mechanism evaluation and power-informed safety validation planning is likewise useful as an analogy for mixed-traffic or multimodal agent settings: controlled synthetics can isolate mechanism failures that messy real logs hide, but only if the synthetic generator’s assumptions are declared and held fixed across model comparisons. The plant-disease multimodal RAG paper, academic RAG chatbot work, air-gapped defense framework, and GPU-compiler regression paper are farther from core LLM evaluation methodology for this briefing; they illustrate domain eval and performance-regression hunting but do not change today’s LLM benchmark posture.\n\nComparing the four freshest eval-facing signals yields a coherent picture. Score claims on established coding benches remain high-attention and high-misinterpretation risk. Benchmark inventories expand choice without guaranteeing validity. Live monitors attack staleness while creating new leakage and versioning debt. Deterministic micro-harnesses improve reproducibility and change detection at the cost of coverage. For researchers, the immediate action is to annotate every external score with harness metadata and refuse cross-paper comparisons that omit it. For infra teams, the immediate action is to separate gates: deterministic smoke tests for harness integrity, frozen protocol suites for model comparison, and live monitors only under snapshot discipline.\n\nBecause 2026-12-11 itself is sparse, do not inflate the day into a trend reversal. The correct editorial stance is that evaluation practice continues to struggle with the same bottlenecks—protocol lock, leakage control, and judge or aggregation drift—and the latest items simply restate those bottlenecks with new packaging. If tomorrow brings denser same-day arXiv or harness-release traffic, reassess. Until then, treat late-2026-12-10 material as the freshest available technical evidence and keep claims tightly dated.",
+  "methodology_risks": "Comparability risk is highest around the SWE-bench Verified claim. Without identical scaffolds, attempt budgets, patch application rules, and decoding settings, 61.1% cannot be safely ranked against prior reports. Speedups complicate this further if faster decoding changes exploration behavior or effective sample size. Any internal adoption should begin with a locked re-implementation rather than spreadsheet-level score transfer.\n\nLeakage and freshness risks concentrate in live monitors and large benchmark catalogs. Live web topics can overlap with tool-using agents’ retrieval surfaces, collapsing the task into open-book search unless browse access and crawl windows are controlled. Catalogs of thousands of benchmarks increase the chance of selecting contaminated or answer-key-exposed suites; inventory membership is not a contamination audit. Prefer suites with documented decontamination checks and frozen item IDs.\n\nJudge and aggregation drift remain secondary but real. Deterministic-first kits reduce judge noise for smoke tests, which is good, but they can create false confidence if teams later swap in LLM judges without recalibrating thresholds. Aggregation-method sensitivity from MCDM-style ranking studies is a warning for multi-criterion eval dashboards: changing weights or voting rules can reorder models without any true capability change. Freeze scoring topology, log every harness change, and report confidence with protocol version, not only with mean score.",
+  "tags": [
+    "evaluation",
+    "benchmark",
+    "llm-as-a-judge",
+    "swe-bench",
+    "harness",
+    "contamination",
+    "reproducibility",
+    "agent-eval"
+  ],
+  "sources": [
+    {
+      "title": "ZAYA1.5-8B-Diffusion: 61.1% on SWE-bench Verified, 2.1x faster decoding",
+      "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+      "source": "hackernews"
+    },
+    {
+      "title": "Knowledge-Enhanced Multimodal Retrieval-Augmented Detection of Plant Diseases",
+      "url": "https://doi.org/10.32604/cmc.2026.087291",
+      "source": "openalex"
+    },
+    {
+      "title": "Show HN: Needle Live Monitors, a benchmark for real-time tracking of web topics",
+      "url": "https://github.com/keenableai/needle-live-monitors",
+      "source": "hackernews"
+    },
+    {
+      "title": "Show HN: An open database of 1,300 AI benchmarks for LLMs, agents and robots",
+      "url": "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+      "source": "hackernews"
+    },
+    {
+      "title": "Agent Eval Harness Lite — free 10-case deterministic-first LLM agent eval kit",
+      "url": "https://discuss.huggingface.co/t/agent-eval-harness-lite-free-10-case-deterministic-first-llm-agent-eval-kit/193455",
+      "source": "forum/huggingface-forums"
+    },
+    {
+      "title": "Finding Performance Regressions in GPU Compilers",
+      "url": "https://doi.org/10.1145/3845814.3850066",
+      "source": "openalex"
+    },
+    {
+      "title": "Benchmarking Aggregation-Based MCDM Methods: A Comparative Analysis of Ranking Consistency, Stability, and Robustness",
+      "url": "https://doi.org/10.67449/jodesma.v1i2.9",
+      "source": "openalex"
+    },
+    {
+      "title": "Retrieval-Augmented Generation Chatbot for Academic Information Services Using GROQ API",
+      "url": "https://doi.org/10.37373/tekno.v14i1.2526",
+      "source": "openalex"
+    },
+    {
+      "title": "Intelligent Multilayer Defense-in-Depth Framework for Securing Local LLMs in Air-Gapped Networks",
+      "url": "https://doi.org/10.32604/cmc.2026.090355",
+      "source": "openalex"
+    },
+    {
+      "title": "Evidence-Grounded Multimodal Semantic Driving (EGMS-Drive): Controlled Synthetic Mechanism Evaluation and Power-Informed Safety Validation Planning for Mixed-Traffic Driving",
+      "url": "https://doi.org/10.32604/cmc.2026.089282",
+      "source": "openalex"
+    },
+    {
+      "title": "What a one-reason baseline hides in a payment-risk explanation eval",
+      "url": "https://discuss.huggingface.co/t/what-a-one-reason-baseline-hides-in-a-payment-risk-explanation-eval/193449",
+      "source": "forum/huggingface-forums"
+    },
+    {
+      "title": "[commit] UKGovernmentBEIS/inspect_ai: fix(bedrock): retry a stream that is cut off or ends early (#7309)",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/commit/cc950fcdec4c1c0de1070ad45fcb9fbb3309c952",
+      "source": "github"
+    },
+    {
+      "title": "A Controlled Benchmark of NeuralSound and Moises for Two-Stem Music Source Separation",
+      "url": "https://arxiv.org/abs/2612.13797",
+      "source": "rss/arxiv-csai-rss"
+    },
+    {
+      "title": "Show HN: Benchmarking LLM monitors that guard an AI agent's payments",
+      "url": "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+      "source": "hackernews"
+    },
+    {
+      "title": "Rethinking Calibration for Vision-Language Model Weight Pruning: Source Selection, Stream Design, and Module-Specific Sensitivity",
+      "url": "https://arxiv.org/abs/2612.15336v1",
+      "source": "arxiv"
+    },
+    {
+      "title": "Large language models' biased associations towards people with HIV",
+      "url": "https://arxiv.org/abs/2612.13754",
+      "source": "rss/arxiv-cscl-rss"
+    }
+  ],
+  "model": "grok-4.5",
+  "requested_model": "grok-4.5"
+}

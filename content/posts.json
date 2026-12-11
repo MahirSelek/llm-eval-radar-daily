@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-11-daily-eval-briefing-2026-12-11-thin-same-day-signal-swe-bench-score-claims-and-determ",
+    "title": "Daily Eval Briefing 2026-12-11: Thin Same-Day Signal, SWE-Bench Score Claims, and Deterministic Agent Harnesses",
+    "subtitle": "With almost no same-day primary releases, the freshest eval signal is score-claim discipline, live-topic monitoring, and small deterministic agent kits.",
+    "date": "2026-12-11",
+    "summary": "Same-day coverage for 2026-12-11 is thin. The usable technical signal sits in late-2026-12-10 items still inside the freshness window: a diffusion coding model claiming 61.1% on SWE-bench Verified, an open catalog of roughly 1,300 AI benchmarks, a live web-topic monitoring benchmark, and a free deterministic-first agent eval kit. Together they push the same quality questions that matter for researchers and infra teams: whether headline scores are harness-comparable, whether benchmark inventories improve selection or just amplify stale suites, and whether small deterministic harnesses can catch regressions before LLM-judge noise dominates. Adjacent OpenAlex work on ranking robustness and controlled synthetic mechanism evaluation adds methodological texture but should not be read as same-day LLM-eval news. The practical takeaway is conservative: treat single-number coding claims as protocol-bound, prefer live monitors with explicit freshness and leakage controls, and keep agent regression gates deterministic-first.",
+    "key_takeaways": [
+      "Treat the ZAYA1.5 SWE-bench Verified 61.1% claim (2026-12-10) as harness-specific until scaffold, patch format, retries, and decoding settings are locked for replication.",
+      "Use large benchmark catalogs such as the FrontierMiningLab list as discovery aids, not as validity certificates; prioritize suites with contamination audits and frozen protocols.",
+      "Live topic monitors (Needle) only improve evaluation quality if crawl windows, ground-truth refresh, and answer-key drift are versioned and reported.",
+      "Deterministic-first agent kits with tiny case sets are better CI smoke tests than judge-heavy leaderboards for early harness breakage detection.",
+      "Ranking-consistency and controlled-synthetic evaluation papers remain useful analogs for judge aggregation and mechanism stress tests, even when they are not same-day LLM releases."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-11T01:08:33.843262+00:00",
+    "post_path": "content/posts/2026-12-11-daily-eval-briefing-2026-12-11-thin-same-day-signal-swe-bench-score-claims-and-determ.json"
+  },
+  {
     "slug": "2026-12-10-daily-eval-briefing-2026-12-10-thin-same-day-signal-finite-sample-arena-limits-and-in",
     "title": "Daily Eval Briefing 2026-12-10: Thin Same-Day Signal, Finite-Sample Arena Limits, and Inspect Harness Breaks",
     "subtitle": "Same-day publishable coverage is thin; the sharpest evaluation shift sits in Dec 9 clone-invariance theory and Inspect dataset/retry constraints.",
