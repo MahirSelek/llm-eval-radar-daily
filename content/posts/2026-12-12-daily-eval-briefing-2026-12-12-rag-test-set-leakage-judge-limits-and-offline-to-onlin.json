@@ -1,0 +1,86 @@
+{
+  "slug": "2026-12-12-daily-eval-briefing-2026-12-12-rag-test-set-leakage-judge-limits-and-offline-to-onlin",
+  "date": "2026-12-12",
+  "created_at": "2026-12-12T09:11:19.559944+00:00",
+  "title": "Daily Eval Briefing 2026-12-12: RAG Test-Set Leakage, Judge Limits, and Offline-to-Online Score Drift",
+  "subtitle": "Same-day signal is thin on new academic benches; the clearest eval risk is lexical contamination quietly inflating retrieval scores while agent metrics and judge caveats dominate practitioner traffic.",
+  "summary": "Coverage for 2026-12-12 is light on fresh peer-reviewed benchmarks and denser in practitioner writeups about how evaluation surfaces fail under realistic use. The strongest same-day technical signal is a RAG case study showing a 93.5% benchmark score collapsing to about 60% on real questions when test items reuse answer wording and inflate retrieval. Adjacent items from 2026-12-11 reinforce the same theme: agent evaluation must separate task success from tool choice, trajectory quality, safety, cost, and retries; LLM-as-a-judge has hard reliability limits; and online evals can keep the same scorer while the data world changes. An Inspect AI harness commit adding GPT-6.3 Astra support also matters for reproducibility, because model-provider surface changes alter what prior runs can be compared against. The practical message for research and infra teams is to treat leaderboard shortlists as triage, demand leak audits on synthetic or paraphrase-heavy test sets, and gate promotions with offline-to-online scorer calibration rather than headline accuracy alone.",
+  "key_takeaways": [
+    "Treat RAG and retrieval benches that reuse answer phrasing as contaminated by default; require paraphrase-hard or independently authored queries before trusting retrieval@k or end-to-end accuracy.",
+    "Do not collapse agent quality into final-answer correctness; score tool selection, trajectory regularity, retries, safety, latency, and cost as first-class metrics with explicit failure modes.",
+    "Assume LLM-as-a-judge scores are conditional on prompt, model, and rubric version; keep human anchors and disagreement audits before using judges as release gates.",
+    "When promoting a scorer from offline datasets to live traffic, measure distribution shift and score drift explicitly; same scorer does not imply same decision boundary.",
+    "Inspect and similar harness model additions (for example GPT-6.3 Astra support dated 2026-12-11) should be logged as protocol changes that invalidate naive cross-run comparisons."
+  ],
+  "body_en": "Same-day publishable coverage for 2026-12-12 is thin relative to a full research day: eleven fresh items, no Reddit or X volume, and no OpenAlex cluster. The usable signal is concentrated in evaluation practice rather than a single landmark benchmark release. That is still enough to brief stakeholders if the question is evaluation quality rather than model capability headlines.\n\nThe clearest same-day item is the Medium report dated 2026-12-12 whose title states the failure mode directly: a RAG benchmark reported 93.5%, while real questions scored about 60%. The summary points to a familiar contamination pattern. Many RAG test sets quietly reuse the answer’s own words in the question or retrieval target, so lexical overlap becomes a shortcut for the retriever. On a measured set of about 400 Dutch government documents, that shortcut inflated retrieval scores enough to make the offline suite look production-ready. This is not a story about model size. It is a story about construct validity. If the evaluation channel rewards n-gram echo rather than evidence finding under paraphrased or independently authored user language, the metric is measuring test-set authorship style, not retrieval robustness. For research teams, the implication is immediate: leak audits should check whether gold answers or chunk text appear nearly verbatim in queries. For infra teams, release gates should include a hard-query slice that forbids answer-word reuse and reports the gap versus the easy slice. A 30-plus point drop is large enough that any RAG dashboard still showing only the easy number is misleading stakeholders.\n\nAround that same-day leakage signal, several 2026-12-11 practitioner pieces converge on agent evaluation topology. One Level Up Coding article frames agentic evaluation around nine metrics that actually matter: task success, tool calls, safety, retries, latency, cost, planning, and memory. Another piece from AI Engineering Compass, also dated 2026-12-11, makes the complementary claim that a correct final answer does not automatically mean a good agent. Production agents must reach the right outcome using the right tools, with readable trajectories and bounded safety risk. Together these are useful because they resist the common collapse of agent benches into binary success. Binary success hides pathological trajectories that retry excessively, call the wrong tool then recover by chance, or spend unsustainable tokens. Comparability suffers when papers report only pass rate while harnesses differ on tool APIs, retry budgets, and stop conditions. The practical research move is to publish a metric vector, not a single headline, and to freeze the harness contract when claiming improvement.\n\nA related 2026-12-11 Medium note on online evals for AI agents sharpens the offline-to-online gap: the same scorer can enter a different world once live traffic replaces a fixed test dataset. Offline sets are curated, often stationary, and sometimes contaminated by construction. Live traffic is non-stationary, adversarial in ordinary ways, and full of partial labels. Promoting a scorer without measuring score drift, precision-recall under sparse human review, and segment-level failure rates turns an offline convenience into a production false confidence. This pairs cleanly with the RAG leakage case. Both show that evaluation world changes can dominate model changes. If your monitoring still treats offline and online as interchangeable, you are comparing different estimands.\n\nJudge reliability appears as a distinct risk surface in the 2026-12-11 Hacker News-linked essay “Who watches the watchmen? The limits of LLM-as-a-judge.” Engagement was low on HN at capture time, but the methodological point remains central for this briefing’s focus. LLM judges compress rubrics into a generative preference that can drift with judge model updates, system prompts, position bias, and verbosity bias. Without anchored human samples, disagreement rates, and sensitivity checks across judge variants, teams risk optimizing for judge quirks. The briefing stance should be conservative: use judges for triage and ranking under matched protocols; do not treat them as ground truth for safety or high-stakes agent tool misuse without human adjudication on the failure classes that matter.\n\nHarness and protocol hygiene also show up in the 2026-12-11 Inspect AI commit supporting GPT-6.3 Astra. Even when the commit itself is routine provider support, it is an evaluation infrastructure event. Adding a model family changes default request shapes, tool-calling surfaces, and possibly tokenizer or multimodal assumptions. Historical runs that predate the integration are not automatically comparable to later runs unless the eval package pins model identifiers, API versions, and decoding settings. Reproducibility teams should treat such commits as changelog entries that force re-baselines rather than silent continuity.\n\nTwo adjacent selection pieces from 2026-12-11 are weaker as primary evidence but still useful framing. The eight-step method for choosing an LLM for an AI agent correctly separates leaderboard shortlisting from task-owned final calls. That is the right epistemic order: public benches reduce search cost; private task suites decide fitness. The Show HN local agent memory project and the evolution-strategy fine-tuning discussion are less directly about benchmark validity. They matter here only as reminders that memory and training-method changes alter the system under test. If memory learns from trajectories, eval suites must decide whether memory state is reset, frozen, or allowed to adapt, and must report that choice. Otherwise gains attributed to the base model are confounded by stateful memory. Evolution-style fine-tuning beyond RL, discussed on HN around the arXiv item 2509.24372 and related posts dated 2026-12-11, similarly changes what “same model family” means for comparison. Evaluation claims after nonstandard fine-tuning need explicit training-protocol disclosure or they are not comparable to RLHF or SFT baselines.\n\nSynthesizing across the window: the day’s strongest evaluation lesson is not a new leaderboard champion. It is that measurement channels are brittle. Lexical contamination can manufacture high RAG scores. Agent success metrics can hide process failures. Judges can look decisive while being unstable. Online promotion can preserve scorer code while invalidating scorer meaning. Harness model additions can silently reset comparability. For researchers, prioritize construct audits and multi-metric reporting. For infra teams, pin harness versions, log judge and scorer versions, maintain hard-query and live-traffic slices, and refuse single-number release narratives when the gap between clean and dirty eval worlds is large.\n\nBecause same-day academic density is thin, this briefing leans on the freshest technical practitioner items without inventing a larger news event. The 2026-12-12 RAG leakage measurement remains the anchor. The 2026-12-11 agent-metric, judge-limit, online-eval, and Inspect harness items supply the surrounding methodology map. That is enough to act on today: audit test authorship for answer echo, expand agent scorecards beyond final correctness, and treat scorer promotion and harness model support as protocol changes that require revalidation.",
+  "methodology_risks": "The dominant comparability risk in this window is construct leakage in retrieval and RAG suites. When questions reuse answer wording, retrieval metrics and end-to-end accuracy become partially circular. Cross-paper or cross-vendor comparisons that ignore query authorship rules will overstate systems tuned to lexical overlap and understate systems that generalize to paraphrased user language. Any claim that cites a high RAG score without a hard paraphrase or independently authored split should be treated as provisional.\n\nJudge and scorer drift are the second risk cluster. LLM-as-a-judge outputs are sensitive to judge model, prompt, and rubric wording; online promotion of the same scorer into live traffic changes the input distribution even if code is unchanged. Without pinned judge versions, human-anchor panels, and offline-versus-online calibration reports, teams cannot tell whether a score move reflects product quality or measurement channel movement.\n\nHarness change logs remain a third, quieter threat. Provider-model support commits such as Inspect’s GPT-6.3 Astra addition alter the executable evaluation surface. Reproducibility requires recording model IDs, tool schemas, retry budgets, memory state policy, and decoding settings. Missing those pins makes multi-day or multi-team score tables appear more comparable than they are.",
+  "tags": [
+    "evaluation",
+    "benchmark",
+    "llm-as-a-judge",
+    "rag",
+    "contamination",
+    "agent-evaluation",
+    "harness",
+    "reproducibility"
+  ],
+  "sources": [
+    {
+      "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
+      "url": "https://arxiv.org/abs/2509.24372",
+      "source": "hackernews"
+    },
+    {
+      "title": "Our RAG benchmark said 93.5%. Real questions said 60%.",
+      "url": "https://medium.com/@jimalfareh/our-rag-benchmark-said-93-5-real-questions-said-60-9407c572ad87?source=rss------llm_evaluation-5",
+      "source": "rss/medium-llm-evaluation"
+    },
+    {
+      "title": "How to Choose the Right LLM for Your AI Agent: An 8-Step Method",
+      "url": "https://levelup.gitconnected.com/how-to-choose-the-right-llm-for-your-ai-agent-an-8-step-method-bdd1a72622b6?source=rss------llm_evaluation-5",
+      "source": "rss/medium-llm-evaluation"
+    },
+    {
+      "title": "[commit] UKGovernmentBEIS/inspect_ai: feat(openai): support GPT-6.3 Astra (#7331)",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/commit/41bccc80779ba2d7c9ad32d93f3a02277439989f",
+      "source": "github"
+    },
+    {
+      "title": "Agentic AI Evaluation: 9 Benchmark Metrics That Actually Matter",
+      "url": "https://levelup.gitconnected.com/agentic-ai-evaluation-9-benchmark-metrics-that-actually-matter-d707c4e059b6?source=rss------llm_evaluation-5",
+      "source": "rss/medium-llm-evaluation"
+    },
+    {
+      "title": "Show HN: Local agent memory that learns from agent trajectories, in Rust",
+      "url": "https://github.com/A79-ai/ampup-memory",
+      "source": "hackernews"
+    },
+    {
+      "title": "AI Agent Evaluation Explained: Task Success, Tool Selection, Trajectory Quality, Safety, Cost, and…",
+      "url": "https://medium.com/ai-engineering-compass/ai-agent-evaluation-explained-task-success-tool-selection-trajectory-quality-safety-cost-and-106ff998f449?source=rss------ai_evaluation-5",
+      "source": "rss/medium-ai-evaluation"
+    },
+    {
+      "title": "Fine-tuning billion-parameter LLMs with pure evolution and zero backprop",
+      "url": "https://twitter.com/HowToPrompt__/status/2131288777243165014",
+      "source": "hackernews"
+    },
+    {
+      "title": "Who watches the watchmen? The limits of LLM-as-a-judge",
+      "url": "https://firstprinciples.com/blog/who-watches-the-watchmen-the-limits-of-llm-as-a-judge/",
+      "source": "hackernews"
+    },
+    {
+      "title": "Online Evals for AI Agents: Same Scorer, Different World",
+      "url": "https://medium.com/@vinaykarumuri15/online-evals-for-ai-agents-same-scorer-different-world-ef50c30c53df?source=rss------llm_evaluation-5",
+      "source": "rss/medium-llm-evaluation"
+    },
+    {
+      "title": "The A100 Is 3.7× Faster Than the L4. It’s Still Not the Obvious Choice",
+      "url": "https://blog.searce.com/the-a100-is-3-7-faster-than-the-l4-its-still-not-the-obvious-choice-0b505cbccbf4?source=rss------llm_benchmark-5",
+      "source": "rss/medium-llm-benchmark"
+    }
+  ],
+  "model": "grok-4.5",
+  "requested_model": "grok-4.5"
+}
