@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-13-daily-eval-briefing-2026-12-13-thin-same-day-signal-reproducible-agent-harnesses-and-",
+    "title": "Daily Eval Briefing 2026-12-13: Thin Same-Day Signal, Reproducible Agent Harnesses, and Benchmark Allow-List Governance",
+    "subtitle": "Fresh coverage is sparse; the actionable shift is harness reproducibility and what gets admitted into official benchmark lists.",
+    "date": "2026-12-13",
+    "summary": "Same-day publishable eval signal for 2026-12-13 is thin. The strongest technical items in the freshness window are a Hugging Face forum launch of Watchman, an open-source AI agent harness claiming large token reduction plus reproducible benchmarks (2026-12-12), and a same-day-adjacent allow-list request to add a federal MTD complaints-and-rulings corpus to Hugging Face benchmark governance. A Show HN token-efficiency bench (Kennelbench) and a community pushback thread against coding-benchmark framing add secondary signal but little methodological depth. Later-dated OpenAlex items on ranking-consistency benchmarking and compiler performance-regression detection are useful only as framing for stability and silent-failure detection, not as today’s news. For researchers and infra teams, the practical takeaway is to treat harness claims and allow-list expansions as the real evaluation events when primary papers are scarce.",
+    "key_takeaways": [
+      "Treat Watchman’s reproducible-benchmark claim as a harness-contract problem: freeze prompts, tool schemas, retry policy, and scoring before comparing models or token-savings figures.",
+      "Allow-list additions (federal MTD complaints/rulings) change contamination surface and leaderboard eligibility; require provenance, license, split seals, and leakage checks before admission.",
+      "Token-efficiency benches like Kennelbench are useful only if language, framework, and CRUD task definitions are held constant; otherwise rankings measure prompt style more than languages.",
+      "Community fatigue with coding benchmarks is not evidence that coding benches are invalid; it is a reminder to separate product preference from protocol validity.",
+      "When same-day coverage is thin, prefer harness change logs and benchmark-governance threads over speculative model-release chatter."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-13T01:49:14.895462+00:00",
+    "post_path": "content/posts/2026-12-13-daily-eval-briefing-2026-12-13-thin-same-day-signal-reproducible-agent-harnesses-and-.json"
+  },
+  {
     "slug": "2026-12-12-daily-eval-briefing-2026-12-12-rag-test-set-leakage-judge-limits-and-offline-to-onlin",
     "title": "Daily Eval Briefing 2026-12-12: RAG Test-Set Leakage, Judge Limits, and Offline-to-Online Score Drift",
     "subtitle": "Same-day signal is thin on new academic benches; the clearest eval risk is lexical contamination quietly inflating retrieval scores while agent metrics and judge caveats dominate practitioner traffic.",
