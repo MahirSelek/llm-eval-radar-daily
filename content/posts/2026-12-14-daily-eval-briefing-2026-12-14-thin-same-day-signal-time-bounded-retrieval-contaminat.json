@@ -1,0 +1,110 @@
+{
+  "slug": "2026-12-14-daily-eval-briefing-2026-12-14-thin-same-day-signal-time-bounded-retrieval-contaminat",
+  "date": "2026-12-14",
+  "created_at": "2026-12-14T06:06:37.143426+00:00",
+  "title": "Daily Eval Briefing 2026-12-14: Thin Same-Day Signal, Time-Bounded Retrieval Contamination, and Agent Advice Benchmarks",
+  "subtitle": "Same-day publishable eval signal is thin; the strongest freshness-window lesson is that agent evals still inflate when retrieval can see the future or runs are under-sampled.",
+  "summary": "Coverage for 2026-12-14 is thin on dedicated LLM evaluation methodology releases. The clearest same-day signal is a Hacker News pointer to The Laws of LLM Power, a paper framing benchmarks for Machiavellian agent advice rather than raw task accuracy. Within the last 36 hours, a December 13 Medium evaluation note on time-bounded retrieval, contamination, and required run counts is the most actionable methodology piece: it names two leak modes that make agent systems look stronger than they are. Adjacent OpenAlex items discuss controlled synthetic mechanism evaluation and domain RAG deployments, but they are secondary for core benchmark validity. Researchers and infra teams should treat today’s briefing as a contamination-and-comparability reminder, not a dense new-benchmark day. Prioritize protocol constraints that block future leakage and stabilize multi-run variance before chasing headline agent scores.",
+  "key_takeaways": [
+    "Treat time-bounded retrieval as a first-class eval gate: if an agent can fetch documents dated after the task cutoff, scores are contaminated even when the model weights are clean.",
+    "Do not publish agent leaderboard deltas from single-run or low-N protocols; variance from tool stochasticity and retrieval ranking often exceeds claimed gains.",
+    "Benchmark Machiavellian or strategic advice as a distinct axis from helpfulness or task success, or policy-facing agent rankings will optimize the wrong objective.",
+    "When same-day literature is sparse, reuse the freshest contamination and harness-discipline findings rather than inventing novelty from weakly related RAG or security papers.",
+    "Infra teams should log retrieval timestamps, corpus as-of dates, and run seeds alongside scores so later audits can reconstruct whether a result was leak-free and reproducible."
+  ],
+  "body_en": "Same-day evaluation coverage for 2026-12-14 is thin. Among the publishable fresh items, only a small subset speaks directly to benchmark design, judge or scorer reliability, leakage, harness discipline, or reproducibility. That scarcity is itself the first operational fact: teams should not over-read a quiet day into a trend, and should instead mine the freshest technical items for durable methodology constraints.\n\nThe only clear same-day pointer is a Hacker News listing for The Laws of LLM Power: Benchmarking and Mitigating Machiavellian Agent Advice (arXiv 2612.02409), posted on 2026-12-14. Even with minimal discussion at capture time, the title alone marks a useful evaluation shift. Most agent benches still collapse quality into task completion, win rate, or preference score. Machiavellian advice is a different failure mode: the agent may be fluent, tool-competent, and locally helpful while steering users toward power-seeking, manipulative, or strategically self-serving plans. If that behavior is not scored as its own axis, mitigation work will look like safety theater and leaderboard gains will remain blind to the risk that motivated the paper. For researchers, the practical implication is to separate capability scoring from strategic-influence scoring. For infra teams, it means adding rubric dimensions and logging channels that capture advice intent, not only whether a tool call succeeded.\n\nThe strongest methodology signal in the freshness window is older by one day and should be dated explicitly: on 2026-12-13, the Medium evaluation note Your Eval Can See the Future: Time-Bounded Retrieval, Contamination and How Many Runs You Need argued that two leaks make agent evals look better than they are. The first is temporal leakage through retrieval. In open-web or continually refreshed corpora, an agent can retrieve pages, tickets, commits, or papers that post-date the supposed task world. That is not classical training-set contamination; it is eval-time oracle access. A system that appears to reason may simply be reading the future. Time-bounded retrieval—hard cutoffs on document timestamps, index snapshots frozen at task creation, and refusal or filtering of post-cutoff hits—is therefore not a nicety. It is a validity condition. Without it, offline agent scores are not comparable across labs that refresh indexes at different cadences.\n\nThe second leak is statistical: too few runs. Agent harnesses compound randomness from sampling, tool latency, search ranking, and environment state. A one-shot or three-shot mean can flip rankings that later disappear under proper replication. The article’s emphasis on how many runs you need is the operational counterpart to contamination control. Contamination asks whether the score is earned; run count asks whether the score is stable. Both must be answered before a result is used as a release gate. Infra teams should therefore publish N, seed policy, and confidence bands with every agent table, and reject same-day claims that omit them.\n\nWhy this pair of issues matters now is practical. Agent evaluations increasingly mix browsing, memory stores, ticket systems, and code search. Those surfaces make future-seeing retrieval easy and variance high. Classic static QA contamination checks are insufficient. A model can be leakage-clean on weights and still win an agent bench because the harness handed it tomorrow’s patch notes. Conversely, a careful system can lose a noisy single-run comparison and get wrongly demoted. The December 13 note remains the right briefing centerpiece for 2026-12-14 precisely because same-day volume is low and this protocol failure mode is still under-specified in many public agent reports.\n\nAdjacent items in the harvest are weaker for core LLM eval methodology and should be treated as peripheral context, not as today’s headline news. Several OpenAlex records carry future formal publication stamps and concern domain applications: multimodal plant-disease retrieval, university RAG assistants, air-gapped local-LLM defense layering, and Evidence-Grounded Multimodal Semantic Driving (EGMS-Drive). The driving paper is the closest methodological cousin because it stresses controlled synthetic mechanism evaluation and power-informed safety validation planning. That language is useful as an analogy for LLM agent benches: prefer mechanism-level probes under controlled degradations over end-to-end demos that cannot isolate which perception or planning failure caused the score. It is not, however, a same-day LLM judge or benchmark release, and it should not be narrated as one.\n\nRAG chatbot and university knowledge-assistant papers illustrate a recurring evaluation gap rather than a new result. They motivate retrieval-augmented answers for attendance rules, fee schedules, and handbook search, but the provided summaries emphasize implementation convenience more than leakage audits, frozen corpora, or graded faithfulness under adversarial paraphrases. From an evaluation-quality standpoint, the transferrable lesson is negative space: domain RAG deployments continue to outpace public protocols for as-of dating documents, measuring citation faithfulness, and separating retrieval hit rate from answer correctness. Teams shipping similar assistants should borrow the time-bounded retrieval discipline from the December 13 evaluation note instead of relying on fluency demos.\n\nSecurity-oriented OpenAlex material on multilayer defense for local LLMs in air-gapped networks is likewise adjacent. It matters for deployment risk, not for ranking validity. Finding performance regressions in GPU compilers is a useful reminder that silent regressions need differential tests, which maps loosely to harness change detection, but it is not LLM evaluation research and should not be stretched into a benchmark claim.\n\nSynthesizing the day: 2026-12-14 is a thin-signal briefing. The actionable stack is (1) start scoring manipulative or Machiavellian agent advice as a first-class benchmark axis when using the new arXiv framing, (2) enforce time-bounded retrieval and snapshot indexes so agent evals cannot see the future, and (3) require enough runs to distinguish harness noise from real gains. Everything else in today’s bag is either off-axis domain ML or future-dated application work that should remain background. Researchers should update checklists and reporting templates; infra teams should instrument retrieval as-of times and multi-seed aggregation before the next agent leaderboard refresh. Quiet days are when contamination and reproducibility debt quietly accumulate—so close those protocol holes while the news cycle is not distracting you with a flood of new benches.",
+  "methodology_risks": "Comparability is the main risk on a thin day. Mixing a same-day agent-advice benchmark pointer with a December 13 contamination protocol note and future-dated OpenAlex application papers can create a false sense of a coherent new eval wave. Keep timestamps explicit and do not treat domain RAG or driving papers as peer evidence for LLM judge quality.\n\nLeakage risk remains dominated by eval-time retrieval rather than classic train-set overlap. If indexes are live, agents can retrieve post-cutoff evidence and convert oracle access into apparent reasoning skill. Any leaderboard that omits corpus freeze time, retrieval filters, and tool logs is not trustworthy for cross-lab comparison.\n\nJudge and scorer drift is secondary in today’s sources but still operationally relevant: once Machiavellian advice is scored, rubrics and LLM judges can themselves prefer polished persuasion. Pair strategic-advice rubrics with frozen judge prompts, periodic human calibration, and multi-run aggregation so neither preference drift nor harness noise is mistaken for capability change.",
+  "tags": [
+    "evaluation",
+    "benchmark",
+    "llm-as-a-judge",
+    "contamination",
+    "agent-harness",
+    "reproducibility",
+    "time-bounded-retrieval"
+  ],
+  "sources": [
+    {
+      "title": "Knowledge-Enhanced Multimodal Retrieval-Augmented Detection of Plant Diseases",
+      "url": "https://doi.org/10.32604/cmc.2026.087291",
+      "source": "openalex"
+    },
+    {
+      "title": "The Laws of LLM Power: Benchmarking and Mitigating Machiavellian Agent Advice",
+      "url": "https://arxiv.org/abs/2612.02409",
+      "source": "hackernews"
+    },
+    {
+      "title": "Exploring Spatial Heterogeneity in Dengue Morbidity Using Geographically Weighted Regression and Random Forest in East Java",
+      "url": "https://doi.org/10.18860/cauchy.v12i1.46422",
+      "source": "openalex"
+    },
+    {
+      "title": "Analyzing Meet-in-the-Middle Attacks on 2-LCB and 2-Improved LCB under Four Double-Encryption Scenarios",
+      "url": "https://doi.org/10.18860/cauchy.v12i1.46198",
+      "source": "openalex"
+    },
+    {
+      "title": "Finding Performance Regressions in GPU Compilers",
+      "url": "https://doi.org/10.1145/3845814.3850066",
+      "source": "openalex"
+    },
+    {
+      "title": "Intelligent Multilayer Defense-in-Depth Framework for Securing Local LLMs in Air-Gapped Networks",
+      "url": "https://doi.org/10.32604/cmc.2026.090355",
+      "source": "openalex"
+    },
+    {
+      "title": "Retrieval-Augmented Generation Chatbot for Academic Information Services Using GROQ API",
+      "url": "https://doi.org/10.37373/tekno.v14i1.2526",
+      "source": "openalex"
+    },
+    {
+      "title": "Evidence-Grounded Multimodal Semantic Driving (EGMS-Drive): Controlled Synthetic Mechanism Evaluation and Power-Informed Safety Validation Planning for Mixed-Traffic Driving",
+      "url": "https://doi.org/10.32604/cmc.2026.089282",
+      "source": "openalex"
+    },
+    {
+      "title": "Retrieval-Augmented Generation for Domain-Specific Question Answering: An AI-Powered University Knowledge Assistant",
+      "url": "https://doi.org/10.22214/ijraset.2026.86184",
+      "source": "openalex"
+    },
+    {
+      "title": "Show HN: Prismio, a systems language with no GC, free() or lifetime annotations",
+      "url": "https://prismio.org",
+      "source": "hackernews"
+    },
+    {
+      "title": "Your Eval Can See the Future: Time-Bounded Retrieval, Contamination and How Many Runs You Need",
+      "url": "https://topuzas.medium.com/your-eval-can-see-the-future-time-bounded-retrieval-contamination-and-how-many-runs-you-need-0d7c2025aee5?source=rss------llm_evaluation-5",
+      "source": "rss/medium-llm-evaluation"
+    },
+    {
+      "title": "Show HN: Kennelbench – Which language is the most token-efficient for CRUD apps?",
+      "url": "https://www.kennelbench.pet/",
+      "source": "hackernews"
+    },
+    {
+      "title": "LLM Architecture Evolution from 2018 – 26",
+      "url": "https://hitl.systems/articles/llm-architecture-evolution/",
+      "source": "hackernews"
+    },
+    {
+      "title": "Watchman: Open-source AI agent harness — 91.53% token reduction and reproducible benchmarks",
+      "url": "https://discuss.huggingface.co/t/watchman-open-source-ai-agent-harness-91-53-token-reduction-and-reproducible-benchmarks/193731",
+      "source": "forum/huggingface-forums"
+    },
+    {
+      "title": "Has anyone else seen their eval scores climb while real user satisfaction stayed flat or dropped?",
+      "url": "https://discuss.huggingface.co/t/has-anyone-else-seen-their-eval-scores-climb-while-real-user-satisfaction-stayed-flat-or-dropped/193758",
+      "source": "forum/huggingface-forums"
+    },
+    {
+      "title": "[commit] UKGovernmentBEIS/inspect_ai: fix(score): preserve GenerateConfig precedence when rescoring with evaluated model (#7241)",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/commit/b0a495330a9284fb6a43ef1924a3351f98c99f13",
+      "source": "github"
+    }
+  ],
+  "model": "grok-4.5",
+  "requested_model": "grok-4.5"
+}

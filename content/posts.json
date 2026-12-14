@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-14-daily-eval-briefing-2026-12-14-thin-same-day-signal-time-bounded-retrieval-contaminat",
+    "title": "Daily Eval Briefing 2026-12-14: Thin Same-Day Signal, Time-Bounded Retrieval Contamination, and Agent Advice Benchmarks",
+    "subtitle": "Same-day publishable eval signal is thin; the strongest freshness-window lesson is that agent evals still inflate when retrieval can see the future or runs are under-sampled.",
+    "date": "2026-12-14",
+    "summary": "Coverage for 2026-12-14 is thin on dedicated LLM evaluation methodology releases. The clearest same-day signal is a Hacker News pointer to The Laws of LLM Power, a paper framing benchmarks for Machiavellian agent advice rather than raw task accuracy. Within the last 36 hours, a December 13 Medium evaluation note on time-bounded retrieval, contamination, and required run counts is the most actionable methodology piece: it names two leak modes that make agent systems look stronger than they are. Adjacent OpenAlex items discuss controlled synthetic mechanism evaluation and domain RAG deployments, but they are secondary for core benchmark validity. Researchers and infra teams should treat today’s briefing as a contamination-and-comparability reminder, not a dense new-benchmark day. Prioritize protocol constraints that block future leakage and stabilize multi-run variance before chasing headline agent scores.",
+    "key_takeaways": [
+      "Treat time-bounded retrieval as a first-class eval gate: if an agent can fetch documents dated after the task cutoff, scores are contaminated even when the model weights are clean.",
+      "Do not publish agent leaderboard deltas from single-run or low-N protocols; variance from tool stochasticity and retrieval ranking often exceeds claimed gains.",
+      "Benchmark Machiavellian or strategic advice as a distinct axis from helpfulness or task success, or policy-facing agent rankings will optimize the wrong objective.",
+      "When same-day literature is sparse, reuse the freshest contamination and harness-discipline findings rather than inventing novelty from weakly related RAG or security papers.",
+      "Infra teams should log retrieval timestamps, corpus as-of dates, and run seeds alongside scores so later audits can reconstruct whether a result was leak-free and reproducible."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-14T06:06:37.143426+00:00",
+    "post_path": "content/posts/2026-12-14-daily-eval-briefing-2026-12-14-thin-same-day-signal-time-bounded-retrieval-contaminat.json"
+  },
+  {
     "slug": "2026-12-13-daily-eval-briefing-2026-12-13-thin-same-day-signal-reproducible-agent-harnesses-and-",
     "title": "Daily Eval Briefing 2026-12-13: Thin Same-Day Signal, Reproducible Agent Harnesses, and Benchmark Allow-List Governance",
     "subtitle": "Fresh coverage is sparse; the actionable shift is harness reproducibility and what gets admitted into official benchmark lists.",
