@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-15-daily-eval-briefing-2026-12-15-thin-same-day-signal-synthdocqa-generators-and-pre-tra",
+    "title": "Daily Eval Briefing 2026-12-15: Thin Same-Day Signal, SynthDocQA Generators, and Pre-Training Eval-Environment Audits",
+    "subtitle": "Fresh signal from 2026-12-14 pushes evaluation quality toward generator-based ground truth and integrity checks on RL/agent harnesses before training starts.",
+    "date": "2026-12-15",
+    "summary": "Same-day coverage for 2026-12-15 is thin: no publishable items dated today appear in the feed. The freshest evaluation-relevant material lands on 2026-12-14 and clusters on two linked problems—benchmark shelf life under contamination, and trust in the environments used to score agents and RL systems. SynthDocQA argues that static enterprise PDF QA suites expire once leaked, memorized, or overfitted, and proposes shipping a reproducible synthetic benchmark generator with infinite ground truth instead of another fixed corpus. A Hugging Face forum thread on Ontral Boundary frames a complementary infra concern: auditing the integrity of RL and agent-evaluation environments before training so scores are not quietly invalidated by harness drift or compromised setup. Together they restate a practical bar for researchers and platform teams: treat leakage resistance and environment provenance as first-class evaluation properties, not post-hoc footnotes.",
+    "key_takeaways": [
+      "Prefer generator-backed, regenerable document-QA suites over static enterprise PDF benchmarks that age into leakage and release-cycle overfitting (SynthDocQA, 2026-12-14).",
+      "Before RL or agent training runs, treat evaluation-environment integrity audits as a release gate—not an optional postmortem (Ontral Boundary, 2026-12-14).",
+      "Comparability claims across model versions require frozen generator seeds/configs and recorded harness hashes; regenerating tasks without provenance breaks longitudinal leaderboards.",
+      "File-grounded enterprise evals should report contamination controls explicitly: holdout regeneration, train-set exclusion checks, and whether answers are recoverable from memorized public PDFs.",
+      "Thin same-day signal on 2026-12-15 means stakeholders should update process checklists from the 2026-12-14 items rather than wait for denser same-calendar coverage."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-15T04:32:21.074019+00:00",
+    "post_path": "content/posts/2026-12-15-daily-eval-briefing-2026-12-15-thin-same-day-signal-synthdocqa-generators-and-pre-tra.json"
+  },
+  {
     "slug": "2026-12-14-daily-eval-briefing-2026-12-14-thin-same-day-signal-time-bounded-retrieval-contaminat",
     "title": "Daily Eval Briefing 2026-12-14: Thin Same-Day Signal, Time-Bounded Retrieval Contamination, and Agent Advice Benchmarks",
     "subtitle": "Same-day publishable eval signal is thin; the strongest freshness-window lesson is that agent evals still inflate when retrieval can see the future or runs are under-sampled.",
