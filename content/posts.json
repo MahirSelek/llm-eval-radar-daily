@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-17-daily-eval-briefing-2026-12-17-thin-same-day-signal-harness-trust-hardening-and-false",
+    "title": "Daily Eval Briefing 2026-12-17: Thin Same-Day Signal, Harness Trust Hardening, and False-Positive Benchmarks",
+    "subtitle": "With little dated to 2026-12-17 itself, the freshest window centers on Inspect security constraints, cost-aware LLM benchmarking, and open false-positive detector suites.",
+    "date": "2026-12-17",
+    "summary": "Same-day publishable coverage for 2026-12-17 is thin. The actionable signal sits in the prior 36 hours, led by Inspect AI v0.3.298 on 2026-12-16, which tightens what Hugging Face eval.yaml tasks may pass into solvers and scorers and hardens npm publish integrity. Adjacent items from the same day press practical evaluation quality: a cost-speed-quality LLM benchmarking write-up on Hacker News, an open 20-detector AI-image false-positive benchmark on Hugging Face Forums, and practitioner notes that assistant accuracy must survive beyond a single demo. Together these items stress harness trust boundaries, protocol comparability under resource constraints, and metric design that treats false positives as first-class failure modes rather than afterthoughts.",
+    "key_takeaways": [
+      "Treat Inspect 0.3.298 (2026-12-16) as a harness trust event: HF eval.yaml solvers and scorers now accept only plain data arguments, which reduces silent code-injection paths into scoring paths and can break tasks that relied on richer argument objects.",
+      "Cost-aware LLM benchmarking is not optional infra hygiene; cheap-fast-good framing forces explicit tradeoffs among sample size, judge spend, latency budgets, and claimed ranking stability.",
+      "Open false-positive benchmarks for AI-image detectors raise the bar for open-set evaluation: publish detector panels, error modes, and licensing so false-alarm rates are comparable across releases.",
+      "Demo-passing assistants still need recurring evaluation gates; one-shot accuracy demos systematically understate drift, coverage gaps, and harness-dependent score changes.",
+      "Future-dated OpenAlex records in this feed are not same-day news; cite them only as background and do not treat journal cover dates as today’s evaluation releases."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-16T22:04:01.454975+00:00",
+    "post_path": "content/posts/2026-12-17-daily-eval-briefing-2026-12-17-thin-same-day-signal-harness-trust-hardening-and-false.json"
+  },
+  {
     "slug": "2026-12-16-daily-eval-briefing-2026-12-16-thin-same-day-signal-runtime-eval-gates-and-benchmark-",
     "title": "Daily Eval Briefing 2026-12-16: Thin Same-Day Signal, Runtime Eval Gates, and Benchmark Comparability Stress",
     "subtitle": "With little same-day publishable eval news, the freshest window centers on treating evaluation as a release control and on how stock-vs-tuned and cross-system benchmarks break comparability.",
