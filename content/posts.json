@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-16-daily-eval-briefing-2026-12-16-thin-same-day-signal-runtime-eval-gates-and-benchmark-",
+    "title": "Daily Eval Briefing 2026-12-16: Thin Same-Day Signal, Runtime Eval Gates, and Benchmark Comparability Stress",
+    "subtitle": "With little same-day publishable eval news, the freshest window centers on treating evaluation as a release control and on how stock-vs-tuned and cross-system benchmarks break comparability.",
+    "date": "2026-12-16",
+    "summary": "Same-day coverage for 2026-12-16 is thin: the usable signal sits mostly in late 2026-12-15 items inside the freshness window, not in new 2026-12-16 releases. The strongest evaluation-quality thread is the argument that evaluation that cannot block a release is only a dashboard, which reframes judge outputs, harness scores, and regression checks as runtime controls rather than after-the-fact reports. Adjacent items reinforce the same discipline from infrastructure angles: vector-database bakeoffs and Ollama stock-versus-turbo throughput claims show how measurement setup dominates leaderboard meaning, while GPU-compiler regression finding work is a useful parallel for silent harness and scorer drift. Continual-learning claims that approach classic language-modeling baselines also remind teams that score proximity without protocol disclosure is not evidence of capability parity. Researchers and infra teams should treat today’s briefing as a methodology-stability day: tighten gate semantics, freeze harness versions, and refuse cross-setup score comparisons unless the protocol differences are explicit.",
+    "key_takeaways": [
+      "Treat eval as a release control: scores that cannot fail a deploy path will not change model or product behavior, regardless of dashboard polish.",
+      "Stock-versus-optimized runtime benchmarks (for example Ollama Turbo claims of roughly +29% tokens/sec and halved KV VRAM) are not model-quality results; they are harness and systems measurements and must be labeled as such.",
+      "Cross-vendor or cross-system bakeoffs (vector databases, local LLM stacks) are only comparable when workload, indexing, concurrency, hardware, and scoring definitions are fixed and published.",
+      "Silent performance regressions in compilers are a useful analogy for eval infra: small harness, prompt, or judge-config changes can invalidate trend lines without obvious failure modes.",
+      "Benchmark proximity claims (for example approaching GPT-2 Large on enwik-9) need protocol, contamination, and compute-normalization detail before they inform research or product decisions."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-16T01:56:18.303040+00:00",
+    "post_path": "content/posts/2026-12-16-daily-eval-briefing-2026-12-16-thin-same-day-signal-runtime-eval-gates-and-benchmark-.json"
+  },
+  {
     "slug": "2026-12-15-daily-eval-briefing-2026-12-15-thin-same-day-signal-synthdocqa-generators-and-pre-tra",
     "title": "Daily Eval Briefing 2026-12-15: Thin Same-Day Signal, SynthDocQA Generators, and Pre-Training Eval-Environment Audits",
     "subtitle": "Fresh signal from 2026-12-14 pushes evaluation quality toward generator-based ground truth and integrity checks on RL/agent harnesses before training starts.",
