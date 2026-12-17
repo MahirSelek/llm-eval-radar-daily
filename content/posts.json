@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-18-daily-eval-briefing-2026-12-18-calibration-leakage-domain-transfer-failures-and-harne",
+    "title": "Daily Eval Briefing 2026-12-18: Calibration Leakage, Domain Transfer Failures, and Harness Trust Hardening",
+    "subtitle": "Same-day signal is thin; the last 36 hours still show that leaderboard rank, conformal coverage, and harness defaults can disagree with what an evaluation claims to measure.",
+    "date": "2026-12-18",
+    "summary": "Coverage for 2026-12-18 itself is thin, so this briefing prioritizes the freshest items inside the last-36-hour window ending into the report day. The strongest methodological signal is calibration-data leakage in conformal prediction: when calibration examples were already seen in fine-tuning, empirical coverage can collapse far below the nominal target even though the model and test questions stay fixed. Fresh domain benchmarks for Turkish financial retrieval and Bangla legal QA reinforce a second theme—general-benchmark rankings do not reliably transfer to jurisdiction-specific or domain-hard tasks. A matched-protocol comparison of weight-space programming versus GRPO, plus an Inspect AI retry-config fix, add practical constraints for post-training claims and reproducible harness runs. Together, the day favors distrust of headline scores without leakage audits, domain transfer checks, and explicit harness configuration provenance.",
+    "key_takeaways": [
+      "Treat conformal or uncertainty guarantees as invalid until calibration pools are proven disjoint from fine-tuning exposure; reserved versus exposed calibration can swing coverage from target-level to severe undercoverage.",
+      "Do not promote embedding or LLM rankings from general language benches to legal/financial domains without a local transfer test; TR-FinReg shows large gaps between general Turkish signal and legislation retrieval.",
+      "When comparing post-training methods, require matched protocols and format-versus-content score splits so unparsed-but-correct answers are not silently counted as method wins.",
+      "Pin Inspect AI retry behavior via explicit CLI and env settings; honouring INSPECT_EVAL_RETRY_ATTEMPTS changes failure recovery and can shift agent-eval success rates across runs.",
+      "Low-resource legal benches such as BaLeQA are useful only if human verification, jurisdiction scope, and contamination controls are documented before using them as release gates."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-17T23:21:40.263637+00:00",
+    "post_path": "content/posts/2026-12-18-daily-eval-briefing-2026-12-18-calibration-leakage-domain-transfer-failures-and-harne.json"
+  },
+  {
     "slug": "2026-12-17-daily-eval-briefing-2026-12-17-thin-same-day-signal-harness-trust-hardening-and-false",
     "title": "Daily Eval Briefing 2026-12-17: Thin Same-Day Signal, Harness Trust Hardening, and False-Positive Benchmarks",
     "subtitle": "With little dated to 2026-12-17 itself, the freshest window centers on Inspect security constraints, cost-aware LLM benchmarking, and open false-positive detector suites.",
