@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-21-daily-eval-briefing-2026-12-21-thin-same-day-signal-rag-metric-mismatch-and-agent-sco",
+    "title": "Daily Eval Briefing 2026-12-21: Thin Same-Day Signal, RAG Metric Mismatch, and Agent Score Reliability",
+    "subtitle": "Correct answers can still fail short-reference judges; single pass-rate numbers for coding agents remain statistically under-specified.",
+    "date": "2026-12-21",
+    "summary": "Same-day publishable coverage for 2026-12-21 is thin. The strongest near-window signal is a 2026-12-20 practice note on RAG evaluation: answers that are factually correct and faithful to retrieved context can still receive low scores when metrics cling to short golden references. That failure mode is not a model regression; it is a scorer design problem that conflates surface match with task success. A mathematical review of statistical evaluation for LLM-based software engineering agents sharpens the complementary risk: a single hidden-test pass fraction estimates less than teams usually claim about reliability, risk, and comparability. Controlled synthetic mechanism evaluation in an adjacent multimodal driving paper reinforces the same discipline—mechanism-level validation before headline metrics. Researchers and infra teams should treat short-reference judges, uncalibrated agent pass rates, and undated harness assumptions as first-class threats to eval validity.",
+    "key_takeaways": [
+      "When RAG answers are longer or differently phrased than a short golden reference, correctness and faithfulness must be scored separately from lexical overlap; otherwise release gates punish valid systems.",
+      "LLM coding-agent leaderboards that report only the fraction of tasks whose hidden tests pass understate variance, harness dependence, and failure modes; demand confidence intervals, harness version pins, and risk-oriented secondary metrics.",
+      "Treat journal-dated theoretical reviews and practice posts as methodology alerts, not same-day product news: the actionable claim is scorer misspecification, not a new benchmark release.",
+      "Controlled synthetic mechanism suites remain useful when live labels are scarce, but only if the synthetic generator’s assumptions are logged as part of the eval contract.",
+      "Infra teams should version judge prompts, reference formats, and pass/fail aggregators the same way they version model checkpoints—silent metric drift is a comparability break."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-20T23:04:47.198020+00:00",
+    "post_path": "content/posts/2026-12-21-daily-eval-briefing-2026-12-21-thin-same-day-signal-rag-metric-mismatch-and-agent-sco.json"
+  },
+  {
     "slug": "2026-12-20-daily-eval-briefing-2026-12-20-thin-same-day-signal-code-blind-testing-bias-and-swe-b",
     "title": "Daily Eval Briefing 2026-12-20: Thin Same-Day Signal, Code-Blind Testing Bias, and SWE-Bench Multimodal Claims",
     "subtitle": "Same-day coverage is thin; the strongest 36-hour signal is implementation-biased test generation versus multimodal coding-agent score claims.",
