@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-22-daily-eval-briefing-2026-12-22-thin-same-day-signal-item-marginalized-irt-and-launch-",
+    "title": "Daily Eval Briefing 2026-12-22: Thin Same-Day Signal, Item-Marginalized IRT, and Launch-Omission Tracking",
+    "subtitle": "With little true 2026-12-22 inventory, the freshest window centers on IRT geometry mismatch, selective benchmark reporting, and content-extraction policy drift that breaks pipeline comparability.",
+    "date": "2026-12-22",
+    "summary": "Same-day publishable coverage for 2026-12-22 is thin; the actionable signal sits in the prior 36 hours. The strongest technical item is an arXiv paper (2026-12-21) arguing that classical Item Response Theory estimation assumes many examinees and few items, while modern LLM leaderboards invert that geometry and can bias rankings when that mismatch is ignored. Adjacent practitioner signals reinforce evaluation-quality pressure from another angle: Bench Ghost tracks which benchmarks model launches omit, and a HTML main-content essay shows that benchmark definitions and production extraction pipelines can disagree on the same document. A journal-style review of statistical reliability for LLM software-engineering agents further warns that pass-rate point estimates alone understate risk. Together these items argue for reporting geometry, omission sets, and harness or preprocessing contracts—not just headline scores.",
+    "key_takeaways": [
+      "Treat classical IRT fits on few-model, many-item matrices as suspect until item-marginalized or otherwise regime-aware estimators are used; ranking and cost-reduction claims inherit that geometry risk.",
+      "Launch scorecards without an explicit omitted-benchmark inventory are incomplete evidence; omission sets are part of the evaluation claim, not marketing noise.",
+      "HTML and document-extraction evals need a declared main-content policy; otherwise benchmark gold and production pipelines measure different tasks under the same name.",
+      "Agent and SE-agent pass rates should be paired with reliability and risk framing (uncertainty, failure modes, harness stability), especially after live harness swaps that can silently invalidate runs.",
+      "Regional or domain agent-benchmark requests highlight transfer and coverage gaps: reuse global suites only with explicit local validity checks, not assumed portability."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-21T22:51:13.652608+00:00",
+    "post_path": "content/posts/2026-12-22-daily-eval-briefing-2026-12-22-thin-same-day-signal-item-marginalized-irt-and-launch-.json"
+  },
+  {
     "slug": "2026-12-21-daily-eval-briefing-2026-12-21-thin-same-day-signal-rag-metric-mismatch-and-agent-sco",
     "title": "Daily Eval Briefing 2026-12-21: Thin Same-Day Signal, RAG Metric Mismatch, and Agent Score Reliability",
     "subtitle": "Correct answers can still fail short-reference judges; single pass-rate numbers for coding agents remain statistically under-specified.",
