@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-24-daily-eval-briefing-2026-12-24-thin-same-day-signal-private-ship-gates-and-agent-scor",
+    "title": "Daily Eval Briefing 2026-12-24: Thin Same-Day Signal, Private Ship Gates, and Agent Score Reliability",
+    "subtitle": "Same-day coverage is thin; the freshest signal is that public leaderboards remain weak substitutes for product-specific gates, while agent pass-rate summaries need statistical discipline.",
+    "date": "2026-12-24",
+    "summary": "For 2026-12-24, same-day publishable coverage is thin: the strongest evaluation items land on 2026-12-23 or carry journal-dated metadata into early 2027, so this briefing treats them as the freshest available technical signal rather than inventing a denser news day. The clearest operational theme is that organizations are replacing leaderboard shopping with internal, change-triggered evaluation pipelines that end in ship or hold. Parallel reporting on Uber-style private code suites reinforces that no single model dominates once the task distribution matches production. A forthcoming mathematical review of statistical evaluation for LLM software-engineering agents questions what a single pass-fraction actually estimates under stochastic agents, flaky tests, and leakage. Harness experiments such as Freehands (Show HN, 2026-12-23) underline that interface and tool-mode choices can dominate model rank. Researchers and infra teams should treat private gates, score uncertainty, and harness freezes as first-class comparability controls.",
+    "key_takeaways": [
+      "Treat public leaderboards as discovery signals only; promote models with product-owned suites that mirror real code, content, and failure modes, as Uber-style internal testing illustrates.",
+      "Wire cheapest-first eval checks into every change so the default outcome is ship or hold, not a weekly scorecard that arrives after merge.",
+      "Do not summarize LLM coding agents with a lone pass rate: report uncertainty, attempt budgets, harness version, and contamination controls as argued in the statistical-evaluation review.",
+      "Freeze and version the agent harness (tools, code modes, prompts, graders) before comparing models; minimal harnesses can reorder rankings without any model change.",
+      "When same-day arXiv/HN density is low, prefer explicit thin-day framing and extract methodology lessons from the freshest in-window items instead of stretching unrelated domain papers into eval news."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-23T22:36:34.822758+00:00",
+    "post_path": "content/posts/2026-12-24-daily-eval-briefing-2026-12-24-thin-same-day-signal-private-ship-gates-and-agent-scor.json"
+  },
+  {
     "slug": "2026-12-23-daily-eval-briefing-2026-12-23-thin-same-day-signal-silent-instruction-overrides-and-",
     "title": "Daily Eval Briefing 2026-12-23: Thin Same-Day Signal, Silent Instruction Overrides, and Deterministic Agent Harnesses",
     "subtitle": "Same-day coverage is thin; the freshest eval signal is instruction-override stress testing and reproducible coding-agent setups from the last 36 hours.",
