@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-23-daily-eval-briefing-2026-12-23-thin-same-day-signal-silent-instruction-overrides-and-",
+    "title": "Daily Eval Briefing 2026-12-23: Thin Same-Day Signal, Silent Instruction Overrides, and Deterministic Agent Harnesses",
+    "subtitle": "Same-day coverage is thin; the freshest eval signal is instruction-override stress testing and reproducible coding-agent setups from the last 36 hours.",
+    "date": "2026-12-23",
+    "summary": "For 2026-12-23, publishable same-day LLM-evaluation news is sparse. The clearest same-day item is a Hugging Face thread on reproducible CPU throughput claims for Qwen4-35B-A3B GGUF variants, which matters more for measurement discipline than for capability ranking. Within the freshness window, the strongest methodological signal is the 2026-12-22 discussion of Evaluating Silent Instruction Overrides Across 15 LLMs, which treats covert preference for latent instructions as an evaluation failure mode rather than a product quirk. A second same-window thread proposes battle.training Season 3 as a deterministic coding-agent benchmark with a fixed controller and open-source bot, tightening harness comparability. A statistical review of reliability and risk in LLM software-engineering agents reframes single-number pass rates as incomplete estimators of agent quality. Together these items push teams toward explicit protocol surfaces, override-resistant scoring, and reproducible harness locks instead of leaderboard-only reading.",
+    "key_takeaways": [
+      "Treat silent instruction overrides as a first-class evaluation axis: score both task success and whether the model obeyed the stated protocol when a competing instruction is latent.",
+      "Prefer deterministic coding-agent harnesses with fixed controllers, sealed seeds, and published bot/reference implementations before comparing patch or win rates across labs.",
+      "Do not treat hidden-test pass fraction as a sufficient statistic for agent reliability; report uncertainty, failure modes, and risk under distribution shift.",
+      "Separate throughput or runtime reproducibility claims from capability claims; publish engine, quantization, and measurement protocol whenever GGUF or CPU numbers enter an eval narrative.",
+      "When same-day coverage is thin, mine the last 36 hours for protocol and harness lessons rather than inventing a denser news day."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-23T01:58:08.486952+00:00",
+    "post_path": "content/posts/2026-12-23-daily-eval-briefing-2026-12-23-thin-same-day-signal-silent-instruction-overrides-and-.json"
+  },
+  {
     "slug": "2026-12-22-daily-eval-briefing-2026-12-22-thin-same-day-signal-item-marginalized-irt-and-launch-",
     "title": "Daily Eval Briefing 2026-12-22: Thin Same-Day Signal, Item-Marginalized IRT, and Launch-Omission Tracking",
     "subtitle": "With little true 2026-12-22 inventory, the freshest window centers on IRT geometry mismatch, selective benchmark reporting, and content-extraction policy drift that breaks pipeline comparability.",
