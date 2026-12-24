@@ -1,0 +1,111 @@
+{
+  "slug": "2026-12-25-daily-eval-briefing-2026-12-25-thin-same-day-signal-historical-instability-and-agent-",
+  "date": "2026-12-25",
+  "created_at": "2026-12-24T23:55:33.213542+00:00",
+  "title": "Daily Eval Briefing 2026-12-25: Thin Same-Day Signal, Historical Instability, and Agent Score Reliability",
+  "subtitle": "Equal-budget repeat allocation fails as a stabilizer when historical eval noise dominates the headline pass-rate.",
+  "summary": "Same-day coverage for 2026-12-25 is thin: the freshest directly relevant signal is a 2026-12-24 Hugging Face Forums retrospective on evaluation instability and equal-budget repeat allocation, framed as a negative result. Across the provided set, the strongest methodological through-line is statistical reliability of single-number agent scores—especially pass-rate summaries for LLM software-engineering agents—rather than a burst of new benchmark releases. A mathematical review of statistical evaluation, reliability, and risk for LLM-based SE agents asks what a hidden-test pass fraction actually estimates when agents explore repos, call tools, and submit patches. Adjacent items on controlled synthetic mechanism evaluation and silent performance-regression detection reinforce the same ops lesson: without repeat protocols, harness change logs, and out-of-sample checks, headline metrics overstate readiness. Researchers and infra teams should treat today’s packet as a reliability and comparability briefing, not a leaderboard day.",
+  "key_takeaways": [
+    "Treat equal-budget repeat allocation as unproven: the 2026-12-24 retrospective reports it does not reliably damp historical evaluation instability.",
+    "Do not equate agent pass-rate with capability without stating variance, retry policy, harness version, and what the hidden tests identify.",
+    "Prefer controlled synthetic mechanism checks and regression-finding harnesses when live same-day benchmark signal is sparse.",
+    "Log judge or scorer drift separately from model changes; silent harness or compiler-style heuristic shifts can look like capability moves.",
+    "When ingesting journal-dated OpenAlex records with future issue stamps, cite them as methodological backlog, not as 2026-12-25 news events."
+  ],
+  "body_en": "Same-day publishable coverage for 2026-12-25 is thin. Within the freshness window, the clearest evaluation-native item is the Hugging Face Forums thread published 2026-12-24: “Historical evaluation instability and equal-budget repeat allocation: a retrospective negative result.” That title alone is an operational warning. Teams often respond to noisy agent or model scores by repeating runs under a fixed compute or dollar budget and averaging. The retrospective frames that practice as a negative result: historical instability persists even when repeats are equalized. For research leads and eval infra owners, the implication is immediate. If variance is structural—prompt sensitivity, tool nondeterminism, judge stochasticity, repository state, or test flakiness—more equal-budget repeats buy confidence intervals that are still misleadingly narrow relative to the true decision risk. The right response is diagnosis of the instability source, not only more rolls of the same dice.\n\nThat forum signal pairs cleanly with the strongest technical methodology item in the provided list: “A Mathematical Review of Statistical Evaluation, Reliability, and Risk in LLM-Based Software Engineering Agents” (OpenAlex / AMIS; issue stamp 2027-01-01, treated here as methodological backlog rather than a same-day release). The review’s framing matches production practice. LLM agents now read issues, explore repositories, call tools, run test suites, and submit patches with little human intervention. Progress is commonly collapsed to one number: the fraction of benchmark tasks whose hidden tests pass. The review asks what that number estimates. That question is the day’s thesis. A pass-rate is an estimator under a specific sampling design, harness, and failure ontology. It is not a pure ability parameter. When agents can search, retry, and exploit test oracles, the estimator conflates search budget, harness affordances, contamination of public task text, and genuine repair skill. Stakeholders who ship or gate models on SWE-style pass fractions without stating the estimator’s assumptions will mis-rank systems and mis-allocate infra spend.\n\nComparability constraints follow. Two agents with identical headline pass-rates can differ in retry depth, tool timeouts, patch formatting rules, and whether hidden tests were ever partially exposed through logs or public discussions. The mathematical review’s reliability and risk lens pushes teams to report more than the mean: run-level variance, task-level difficulty structure, and failure modes that tests do not catch (incorrect but passing patches, flaky tests, environment leakage). The 2026-12-24 negative result on equal-budget repeats sharpens the reporting bar further. If repeats do not stabilize historical series, dashboards that only show rolling averages will look calm while decision quality decays. Infra teams should attach harness hashes, seed policies, and judge or scorer versions to every published point, and should quarantine series when any of those change.\n\nA second methodological echo in the packet is “Evidence-Grounded Multimodal Semantic Driving (EGMS-Drive): Controlled Synthetic Mechanism Evaluation and Power-Informed Safety Validation Planning for Mixed-Traffic Driving” (OpenAlex; issue stamp 2027-01-01). Although the domain is driving rather than LLM chat, the evaluation design language is transferable: controlled synthetic mechanism evaluation and power-informed validation planning. When live, organic eval traffic is thin—as it is today—synthetic mechanism tests are how you still stress the claim. For LLM eval, the analogue is not another leaderboard scrape; it is mechanism suites that isolate judge bias, retrieval leakage, tool-failure handling, and instruction-override paths under known ground truth. Power-informed planning also matters: small private ship gates often lack the sample size to detect the failure modes that matter in production. Declaring a green gate without a power statement is a methodology risk, not a documentation omission.\n\n“Finding Performance Regressions in GPU Compilers” (OpenAlex; issue stamp 2027-04-10) supplies a third transferable pattern. The summary notes that small changes in optimization heuristics or code-generation decisions can silently introduce severe performance regressions. Eval harnesses and LLM judge prompts behave the same way. A one-line scorer change, a default temperature shift, a container base-image bump, or a new sandbox network rule can move agent scores without any model weight change. The practical implication for 2026-12-25 is to treat silent harness drift as a first-class incident class. Regression-finding for eval systems means differential runs against a frozen task corpus, canary tasks with known expected outcomes, and alerts when score deltas exceed historical noise—noise that the HF retrospective suggests is larger and stickier than equal-budget repeats admit.\n\nOther provided items are weaker for evaluation-quality briefing and should not be inflated into same-day news. LLM-XAI-SDP (OpenAlex; 2027-01-01 stamp) centers trustworthy defect prediction with retrieval-augmented grounding and multi-granularity attribution. It is relevant only insofar as retrieval grounding and attribution affect whether an LLM’s explanations can be audited as evaluation evidence; it is not a new public benchmark. Knowledge-enhanced multimodal plant-disease detection, dengue spatial modeling, meet-in-the-middle cryptanalysis, air-gapped local-LLM defense layers, and an academic RAG chatbot using GROQ are present in the packet but do not move core LLM evaluation methodology for 2026-12-25. Mentioning them as background noise is enough: they inflate raw counts without adding judge-reliability or contamination insight.\n\nSynthesizing for researchers: prioritize estimator honesty over leaderboard freshness. If your primary KPI is hidden-test pass-rate for coding agents, document the statistical object you are estimating, the dependence induced by shared tools and shared repos, and the sensitivity of rankings to repeat policy. The HF negative result implies that “we averaged N equal-budget runs” is not automatically a validity upgrade. For infra teams: invest in harness provenance, frozen canaries, and instability root-cause tooling before buying more repeat capacity. For leadership reading a thin day: absence of flashy same-day papers is not absence of risk; the freshest signal is that historical eval instability remains unresolved by a common operational fix.\n\nWhy this matters now: holiday and off-cycle packets often show high raw ingest and low publishable methodological density. The correct editorial move is explicit thin-coverage labeling plus extraction of durable reliability lessons from the freshest forum evidence and the deepest statistical review in the set—without inventing launches, leaderboard breaks, or contamination incidents that are not in the provided items.",
+  "methodology_risks": "Comparability risk is elevated when agent success is reported as a single pass fraction without harness version, retry budget, seed policy, and test-visibility assumptions. Systems compared across days can appear to improve when only the sandbox, judge prompt, or tool timeout changed. The 2026-12-24 retrospective on equal-budget repeat allocation increases this risk: repeats can create a false sense of stabilized ranking while historical instability continues.\n\nLeakage and oracle risk remain central for software-engineering agent benches. Hidden tests that are partially guessable from public issue text, prior patches, or agent traces inflate pass-rates without measuring generalization. Retrieval-augmented and tool-using agents widen the leakage surface because external memory and search can reintroduce benchmark content. Absent explicit contamination audits and time-bounded corpora, cross-paper score tables are not decision-grade.\n\nJudge and scorer drift compound both problems. Even when the primary metric is unit-test pass/fail rather than LLM-as-a-judge, secondary judges used for triage, explanation quality, or patch review can drift. Treat any change to scoring logic like a compiler heuristic change: require differential canaries and refuse to merge score series across undocumented scorer edits. On thin days, the methodology bar should rise, not fall—publish fewer claims, with fuller estimator and harness disclosure.",
+  "tags": [
+    "evaluation",
+    "benchmark",
+    "llm-as-a-judge",
+    "agent-eval",
+    "reproducibility",
+    "harness-drift",
+    "statistical-reliability",
+    "contamination"
+  ],
+  "sources": [
+    {
+      "title": "A Mathematical Review of Statistical Evaluation, Reliability, and Risk in LLM-Based Software Engineering Agents",
+      "url": "https://doi.org/10.18576/amis/210114",
+      "source": "openalex"
+    },
+    {
+      "title": "Knowledge-Enhanced Multimodal Retrieval-Augmented Detection of Plant Diseases",
+      "url": "https://doi.org/10.32604/cmc.2026.087291",
+      "source": "openalex"
+    },
+    {
+      "title": "LLM-XAI-SDP: Trustworthy Large Language Model-Driven Explainable Software Defect Prediction with Retrieval-Augmented Knowledge Grounding and Multi-Granularity Attribution",
+      "url": "https://doi.org/10.32604/cmc.2026.083482",
+      "source": "openalex"
+    },
+    {
+      "title": "Historical evaluation instability and equal-budget repeat allocation: a retrospective negative result",
+      "url": "https://discuss.huggingface.co/t/historical-evaluation-instability-and-equal-budget-repeat-allocation-a-retrospective-negative-result/194513",
+      "source": "forum/huggingface-forums"
+    },
+    {
+      "title": "Exploring Spatial Heterogeneity in Dengue Morbidity Using Geographically Weighted Regression and Random Forest in East Java",
+      "url": "https://doi.org/10.18860/cauchy.v12i1.46422",
+      "source": "openalex"
+    },
+    {
+      "title": "Analyzing Meet-in-the-Middle Attacks on 2-LCB and 2-Improved LCB under Four Double-Encryption Scenarios",
+      "url": "https://doi.org/10.18860/cauchy.v12i1.46198",
+      "source": "openalex"
+    },
+    {
+      "title": "Finding Performance Regressions in GPU Compilers",
+      "url": "https://doi.org/10.1145/3845814.3850066",
+      "source": "openalex"
+    },
+    {
+      "title": "Intelligent Multilayer Defense-in-Depth Framework for Securing Local LLMs in Air-Gapped Networks",
+      "url": "https://doi.org/10.32604/cmc.2026.090355",
+      "source": "openalex"
+    },
+    {
+      "title": "Retrieval-Augmented Generation Chatbot for Academic Information Services Using GROQ API",
+      "url": "https://doi.org/10.37373/tekno.v14i1.2526",
+      "source": "openalex"
+    },
+    {
+      "title": "Evidence-Grounded Multimodal Semantic Driving (EGMS-Drive): Controlled Synthetic Mechanism Evaluation and Power-Informed Safety Validation Planning for Mixed-Traffic Driving",
+      "url": "https://doi.org/10.32604/cmc.2026.089282",
+      "source": "openalex"
+    },
+    {
+      "title": "A Two-Stage Decoupled Evaluation Based on the Model Context Protocol: Tool Routing and Factual Knowledge Augmentation for Large Language Models",
+      "url": "https://doi.org/10.32604/cmc.2026.090741",
+      "source": "openalex"
+    },
+    {
+      "title": "Retrieval-Augmented Generation for Domain-Specific Question Answering: An AI-Powered University Knowledge Assistant",
+      "url": "https://doi.org/10.22214/ijraset.2026.86184",
+      "source": "openalex"
+    },
+    {
+      "title": "Fact-Grounded Generative AI Resume Engineering with Hybrid Job-Description Matching and Layout-Aware PDF Synthesis",
+      "url": "https://doi.org/10.22214/ijraset.2026.86312",
+      "source": "openalex"
+    },
+    {
+      "title": "[commit] UKGovernmentBEIS/inspect_ai: docs(log): clarify EvalStats.completed_at semantics (#7599)",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/commit/d343f8f4d185bbe80d5ce5d6f61de5baf4c887fe",
+      "source": "github"
+    },
+    {
+      "title": "Capabilities of Gemini 4 in Medicine",
+      "url": "https://arxiv.org/abs/2612.38225",
+      "source": "rss/arxiv-csai-rss"
+    },
+    {
+      "title": "Darwin-27B: A Model with Domain-Specific Post-Training for Scientific Reasoning and Research Workflows",
+      "url": "https://arxiv.org/abs/2612.38231",
+      "source": "rss/arxiv-csai-rss"
+    }
+  ],
+  "model": "grok-4.5",
+  "requested_model": "grok-4.5"
+}

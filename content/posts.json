@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-25-daily-eval-briefing-2026-12-25-thin-same-day-signal-historical-instability-and-agent-",
+    "title": "Daily Eval Briefing 2026-12-25: Thin Same-Day Signal, Historical Instability, and Agent Score Reliability",
+    "subtitle": "Equal-budget repeat allocation fails as a stabilizer when historical eval noise dominates the headline pass-rate.",
+    "date": "2026-12-25",
+    "summary": "Same-day coverage for 2026-12-25 is thin: the freshest directly relevant signal is a 2026-12-24 Hugging Face Forums retrospective on evaluation instability and equal-budget repeat allocation, framed as a negative result. Across the provided set, the strongest methodological through-line is statistical reliability of single-number agent scores—especially pass-rate summaries for LLM software-engineering agents—rather than a burst of new benchmark releases. A mathematical review of statistical evaluation, reliability, and risk for LLM-based SE agents asks what a hidden-test pass fraction actually estimates when agents explore repos, call tools, and submit patches. Adjacent items on controlled synthetic mechanism evaluation and silent performance-regression detection reinforce the same ops lesson: without repeat protocols, harness change logs, and out-of-sample checks, headline metrics overstate readiness. Researchers and infra teams should treat today’s packet as a reliability and comparability briefing, not a leaderboard day.",
+    "key_takeaways": [
+      "Treat equal-budget repeat allocation as unproven: the 2026-12-24 retrospective reports it does not reliably damp historical evaluation instability.",
+      "Do not equate agent pass-rate with capability without stating variance, retry policy, harness version, and what the hidden tests identify.",
+      "Prefer controlled synthetic mechanism checks and regression-finding harnesses when live same-day benchmark signal is sparse.",
+      "Log judge or scorer drift separately from model changes; silent harness or compiler-style heuristic shifts can look like capability moves.",
+      "When ingesting journal-dated OpenAlex records with future issue stamps, cite them as methodological backlog, not as 2026-12-25 news events."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-24T23:55:33.213542+00:00",
+    "post_path": "content/posts/2026-12-25-daily-eval-briefing-2026-12-25-thin-same-day-signal-historical-instability-and-agent-.json"
+  },
+  {
     "slug": "2026-12-24-daily-eval-briefing-2026-12-24-thin-same-day-signal-private-ship-gates-and-agent-scor",
     "title": "Daily Eval Briefing 2026-12-24: Thin Same-Day Signal, Private Ship Gates, and Agent Score Reliability",
     "subtitle": "Same-day coverage is thin; the freshest signal is that public leaderboards remain weak substitutes for product-specific gates, while agent pass-rate summaries need statistical discipline.",
