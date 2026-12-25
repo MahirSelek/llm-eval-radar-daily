@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-26-daily-eval-briefing-2026-12-26-thin-same-day-signal-agent-score-reliability-and-decou",
+    "title": "Daily Eval Briefing 2026-12-26: Thin Same-Day Signal, Agent Score Reliability, and Decoupled Tool-Knowledge Tests",
+    "subtitle": "With sparse same-day firehose coverage, the usable signal is methodological: single-number agent pass rates, MCP-style task splits, and controlled synthetic mechanism checks.",
+    "date": "2026-12-26",
+    "summary": "Same-day coverage for 2026-12-26 is thin: the publishable set is dominated by OpenAlex journal items with issue-dated metadata rather than a dense arXiv/GitHub/HN burst. The strongest evaluation-quality thread is a mathematical review of what single-number agent benchmark scores actually estimate in LLM software-engineering agents, including reliability and risk framing around hidden-test pass rates. A second concrete design signal is a two-stage decoupled evaluation over the Model Context Protocol that separates tool routing from factual knowledge augmentation when measuring hallucination suppression. A third is controlled synthetic mechanism evaluation for evidence-grounded multimodal driving, which stresses reproducibility and power-informed validation planning rather than opaque end-to-end leaderboards. Together these items argue for splitting agent competence into measurable stages, treating pass-rate summaries as incomplete estimators, and preferring protocol-specified, leakage-aware harnesses over undifferentiated accuracy claims.",
+    "key_takeaways": [
+      "Treat SWE-agent pass rates as estimators with reliability and risk properties, not as self-interpreting capability scores; report uncertainty, failure modes, and protocol dependence.",
+      "Prefer decoupled evals that separate tool routing from knowledge grounding (MCP-style) so harness gains are not misattributed to model factuality.",
+      "Use controlled synthetic mechanism suites when real-world labels are scarce, but pre-register power and validation plans so synthetic success does not overclaim field transfer.",
+      "For infra teams, silent regression detection mindsets from compiler performance testing remain relevant: small harness or judge changes can move scores without changing the model.",
+      "Trust/explainability wrappers around LLM predictors do not replace holdout integrity; retrieval grounding must be audited for leakage into the evaluation set."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-25T23:42:42.871007+00:00",
+    "post_path": "content/posts/2026-12-26-daily-eval-briefing-2026-12-26-thin-same-day-signal-agent-score-reliability-and-decou.json"
+  },
+  {
     "slug": "2026-12-25-daily-eval-briefing-2026-12-25-thin-same-day-signal-historical-instability-and-agent-",
     "title": "Daily Eval Briefing 2026-12-25: Thin Same-Day Signal, Historical Instability, and Agent Score Reliability",
     "subtitle": "Equal-budget repeat allocation fails as a stabilizer when historical eval noise dominates the headline pass-rate.",
