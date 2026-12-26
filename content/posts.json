@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-27-daily-eval-briefing-2026-12-27-thin-same-day-signal-agent-score-reliability-and-evalu",
+    "title": "Daily Eval Briefing 2026-12-27: Thin Same-Day Signal, Agent Score Reliability, and Evaluation-Condition Drift",
+    "subtitle": "Same-day publishable signal is thin; the strongest eval lessons come from a statistical critique of agent pass-rate reporting and a fresh LeRobot camera-mismatch audit that breaks train-eval comparability.",
+    "date": "2026-12-27",
+    "summary": "Coverage anchored to 2026-12-27 is thin: no dense same-day arXiv or leaderboard wave lands cleanly inside the report window, so this briefing extracts evaluation-quality insight from the freshest technical items available. A mathematical review of statistical evaluation for LLM-based software engineering agents challenges the habit of treating single-number resolve rates as if they were reliable estimators of capability. A Hugging Face forum audit dated 2026-12-26 reports that in 25 of 38 public LeRobot pairs, camera placement differed between training and evaluation, a concrete reproducibility and leakage-of-assumptions failure. Adjacent forum feedback on Google AI Ultra third-party pilot constraints highlights how quota pools, data terms, and harness restrictions reshape what can be compared across runs. Secondary journal-dated items on explainable defect prediction and air-gapped defenses matter only as reminders that trust claims still need evaluation design, not just model rhetoric. Researchers and infra teams should treat pass-rate dashboards, robotics eval pairs, and vendor harnesses as protocol objects whose silent condition changes invalidate cross-run ranking.",
+    "key_takeaways": [
+      "Do not treat agent benchmark resolve rates as point estimates of ability without reliability, variance, and risk framing; a single pass fraction can hide unstable task difficulty, judge or harness dependence, and selection effects.",
+      "Audit evaluation-time physical and sensor conditions against training conditions: the LeRobot finding that 25 of 38 public pairs used a differently placed camera at evaluation time is a train-eval distribution shift, not a minor setup footnote.",
+      "Treat vendor pilot constraints (quota pools, data terms, harness restrictions) as first-class comparability variables; restricted harnesses silently change the measured system.",
+      "When same-day primary literature is sparse, prefer concrete protocol failures and statistical reviews over inventing a narrative from weakly related domain papers.",
+      "For software-engineering and multimodal agents, separate knowledge-grounding claims from evaluation validity: retrieval and attribution improve trust stories only if the scoring protocol itself is stable and leakage-aware."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-26T23:24:34.189823+00:00",
+    "post_path": "content/posts/2026-12-27-daily-eval-briefing-2026-12-27-thin-same-day-signal-agent-score-reliability-and-evalu.json"
+  },
+  {
     "slug": "2026-12-26-daily-eval-briefing-2026-12-26-thin-same-day-signal-agent-score-reliability-and-decou",
     "title": "Daily Eval Briefing 2026-12-26: Thin Same-Day Signal, Agent Score Reliability, and Decoupled Tool-Knowledge Tests",
     "subtitle": "With sparse same-day firehose coverage, the usable signal is methodological: single-number agent pass rates, MCP-style task splits, and controlled synthetic mechanism checks.",
