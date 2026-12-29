@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-29-daily-eval-briefing-2026-12-29-thin-same-day-signal-harness-search-objectives-and-age",
+    "title": "Daily Eval Briefing 2026-12-29: Thin Same-Day Signal, Harness Search Objectives, and Agent Score Reliability",
+    "subtitle": "With almost no 2026-12-29-dated eval primary sources, the actionable signal sits in 2026-12-28 harness-optimization guidance and human-judgment limits on how single-number agent scores should be read.",
+    "date": "2026-12-29",
+    "summary": "Same-day publishable coverage for 2026-12-29 is thin: the freshest evaluation-relevant items land on 2026-12-28 within the 36-hour window, not on the report day itself. The clearest methodological shift is treating agent harnesses as constrained search problems with held-out test sets rather than as prompt craft, which directly affects reproducibility and leakage risk when teams tune for leaderboard movement. Parallel commentary on human judgment in AI evaluation underscores that rater disagreement, context dependence, and holiday-style preference drift are not soft narrative issues but hard constraints on judge reliability and score comparability. A mathematical review of statistical evaluation for LLM-based software engineering agents (journal-dated 2027-01-01 in the feed metadata) reframes pass-rate headlines as estimators with reliability and risk properties, not as truth. Infra and research teams should treat today’s brief as a calibration day: harden harness change discipline, separate optimization sets from evaluation sets, and stop equating a single hidden-test pass fraction with deployable agent quality.",
+    "key_takeaways": [
+      "Treat harness work as optimization under an explicit objective and constraint with a held-out test set; hand-tuned prompts without that split are an uncontrolled leakage path into reported gains.",
+      "Human preference and holiday-tradition analogies in evaluation commentary are reminders that judge agreement is unstable across context; do not ship CI gates that assume a single rater or single LLM judge is stationary.",
+      "Agent benchmark pass rates estimate something narrower than engineering competence; report uncertainty, failure modes, and harness identity alongside the headline fraction.",
+      "Thin 2026-12-29 same-day signal means do not invent a news cycle; use the 2026-12-28 items as methodology pressure tests for existing pipelines rather than as claims of new benchmark releases.",
+      "Silent regression patterns from adjacent tooling literature (for example GPU compiler change detection) map cleanly to eval infra: small harness or scorer edits can move scores without a capability change, so version and diff every harness component."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-29T00:27:48.518239+00:00",
+    "post_path": "content/posts/2026-12-29-daily-eval-briefing-2026-12-29-thin-same-day-signal-harness-search-objectives-and-age.json"
+  },
+  {
     "slug": "2026-12-28-daily-eval-briefing-2026-12-28-thin-same-day-signal-arena-product-rank-divergence-and",
     "title": "Daily Eval Briefing 2026-12-28: Thin Same-Day Signal, Arena–Product Rank Divergence, and Agent Score Reliability",
     "subtitle": "Fresh Dec 27 items show near-zero Arena–Highworth rank correlation and push RAG and agent scoring beyond single-number pass rates.",
