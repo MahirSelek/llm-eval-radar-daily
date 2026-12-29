@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-30-daily-eval-briefing-2026-12-30-harness-divergence-single-number-efficiency-claims-and",
+    "title": "Daily Eval Briefing 2026-12-30: Harness Divergence, Single-Number Efficiency Claims, and Agent Score Reliability",
+    "subtitle": "Same-day signal is thin; the sharpest 29 Dec thread is that harness choice can rewrite model rankings even when the model is fixed.",
+    "date": "2026-12-30",
+    "summary": "Coverage for 2026-12-30 is thin on same-day primary releases, so this briefing centers on the freshest items from 29 Dec within the freshness window. The most consequential evaluation signal is a Hugging Face forum thread asking whether the same model under different harnesses still yields comparable scores—an operational question for anyone treating leaderboard deltas as model deltas. Adjacent discussion of collapsing eleven efficiency benchmarks into one number each highlights how aggregation can erase protocol detail that actually drives outcomes. Inspect AI v0.3.299 adds a filesystem write hardening that changes log-path behavior for symlink targets, a small but reproducibility-relevant harness change. A mathematical review of statistical evaluation for LLM software-engineering agents reinforces that pass-rate headlines often overstate what a single benchmark fraction estimates. Practical takeaway: treat harness, aggregation, and scoring assumptions as first-class variables before comparing runs.",
+    "key_takeaways": [
+      "Do not treat same-model score gaps as model improvements until harness, tool policy, retries, and grading path are locked and published side-by-side.",
+      "Single-number efficiency or pass-rate summaries are lossy; retain per-benchmark protocol metadata or you cannot audit contamination, judge drift, or harness confounds later.",
+      "Inspect AI 0.3.299 changes local log write semantics around symbolic links—pin the harness version and re-validate logging assumptions in CI before comparing pre/post runs.",
+      "Agent software-engineering scores summarized as hidden-test pass rates need explicit uncertainty, task dependence, and reliability framing rather than point estimates alone.",
+      "Narrow domain benches (for example Brazilian bird-name coverage) are useful stress tests of lexical and cultural coverage, but they should not be over-generalized into global capability claims."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-29T23:07:50.274968+00:00",
+    "post_path": "content/posts/2026-12-30-daily-eval-briefing-2026-12-30-harness-divergence-single-number-efficiency-claims-and.json"
+  },
+  {
     "slug": "2026-12-29-daily-eval-briefing-2026-12-29-thin-same-day-signal-harness-search-objectives-and-age",
     "title": "Daily Eval Briefing 2026-12-29: Thin Same-Day Signal, Harness Search Objectives, and Agent Score Reliability",
     "subtitle": "With almost no 2026-12-29-dated eval primary sources, the actionable signal sits in 2026-12-28 harness-optimization guidance and human-judgment limits on how single-number agent scores should be read.",
