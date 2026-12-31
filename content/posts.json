@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2026-12-31-daily-eval-briefing-2026-12-31-compression-rankings-logic-game-time-series-and-agent-",
+    "title": "Daily Eval Briefing 2026-12-31: Compression Rankings, Logic-Game Time Series, and Agent Score Reliability",
+    "subtitle": "Same-day signal is thin; the strongest Dec 30–31 window items push alternative base-model ranking, longitudinal frontier tracking, and skepticism toward single-number agent pass rates.",
+    "date": "2026-12-31",
+    "summary": "Coverage for 2026-12-31 itself is thin within the provided set, so this briefing centers on the freshest technical items from the last ~36 hours (mainly 2026-12-30) plus one methodology review whose listed publication stamp is 2027-01-01. Openloss proposes ranking 172 open-weight base LLMs by compression rather than task-suite averages, which reframes base-model comparison away from contaminated or instruction-tuned leaderboards. A separate Show HN tracks frontier models over time with logic games, stressing temporal comparability instead of one-shot snapshots. A Hugging Face forum claim that a tiny 15.8 kb controller can produce small finetunes that improve benchmarks on SLMs under 3B raises immediate validity questions about what those benchmark lifts actually measure. Separately, a mathematical review of statistical evaluation, reliability, and risk for LLM-based software engineering agents challenges the habit of summarizing agent progress as a single hidden-test pass rate. Together these signals matter most for harness owners, leaderboard consumers, and teams deciding whether a score change is capability, protocol, or contamination.",
+    "key_takeaways": [
+      "Treat compression-based rankings as a complementary base-model axis, not a drop-in replacement for task validity; require explicit statements of corpus, tokenization, and decode settings before cross-lab reuse.",
+      "Prefer time-series protocols (logic games or similar fixed suites) when claiming frontier progress; a single same-day arena or leaderboard delta is not longitudinal evidence.",
+      "Any claim that tiny controllers or micro-finetunes improve benchmarks should trigger leakage, prompt-template, and harness-version audits before the lift is treated as capability.",
+      "Agent and SWE-agent reporting should move beyond one pass-rate number toward reliability bands, failure modes, and risk of over-interpreting hidden-test success.",
+      "Harness portability questions (subscription reuse across harnesses) are operational noise with evaluation impact: different harnesses can silently change tool access, retries, and grading surfaces."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2026-12-31T02:11:16.823949+00:00",
+    "post_path": "content/posts/2026-12-31-daily-eval-briefing-2026-12-31-compression-rankings-logic-game-time-series-and-agent-.json"
+  },
+  {
     "slug": "2026-12-30-daily-eval-briefing-2026-12-30-harness-divergence-single-number-efficiency-claims-and",
     "title": "Daily Eval Briefing 2026-12-30: Harness Divergence, Single-Number Efficiency Claims, and Agent Score Reliability",
     "subtitle": "Same-day signal is thin; the sharpest 29 Dec thread is that harness choice can rewrite model rankings even when the model is fixed.",
