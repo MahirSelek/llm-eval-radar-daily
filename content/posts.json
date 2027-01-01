@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2027-01-01-daily-eval-briefing-2027-01-01-agent-score-reliability-shared-rsi-protocols-and-repro",
+    "title": "Daily Eval Briefing 2027-01-01: Agent Score Reliability, Shared RSI Protocols, and Reproducible Harness Proposals",
+    "subtitle": "Same-day peer signal is thin, but the strongest items converge on what a single agent pass-rate actually estimates and how to make reliability claims comparable.",
+    "date": "2027-01-01",
+    "summary": "Same-day publishable coverage for LLM evaluation on 2027-01-01 is limited in volume, so this briefing centers on the freshest technical items rather than inventing a crowded news day. The clearest same-day contribution is a mathematical review of statistical evaluation, reliability, and risk for LLM-based software engineering agents, which attacks the habit of treating hidden-test pass rates as self-interpreting capability scores. Adjacent same-day work on trustworthy defect prediction and local-model defense reinforces a broader accountability theme, but it is not a substitute for fresh benchmark releases. Within the last 36 hours, practitioner forums pushed two practical protocol concerns: comparing agent self-improvement under a common evaluation protocol (LibRSI) and proposing reproducible Gemini agent reliability evaluations for independent developers. Together, these signals prioritize score semantics, harness lock-down, and cross-lab comparability over leaderboard novelty.",
+    "key_takeaways": [
+      "Treat agent pass-rates as estimators with uncertainty, dependence, and failure-mode structure, not as standalone capability percentages.",
+      "Self-improvement and reliability claims need a fixed evaluation protocol before model or scaffolding changes can be compared.",
+      "Independent developer evaluations require seeded harnesses, frozen tool surfaces, and published run configs if vendor claims are to be audited.",
+      "Enterprise search and SDP evaluation stacks should separate functional checks from end-to-end scenario validity to avoid metric substitution.",
+      "When same-day academic volume is thin, use protocol proposals and methodology reviews as the primary signal for infra and research planning."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2027-01-01T01:12:49.079374+00:00",
+    "post_path": "content/posts/2027-01-01-daily-eval-briefing-2027-01-01-agent-score-reliability-shared-rsi-protocols-and-repro.json"
+  },
+  {
     "slug": "2026-12-31-daily-eval-briefing-2026-12-31-compression-rankings-logic-game-time-series-and-agent-",
     "title": "Daily Eval Briefing 2026-12-31: Compression Rankings, Logic-Game Time Series, and Agent Score Reliability",
     "subtitle": "Same-day signal is thin; the strongest Dec 30–31 window items push alternative base-model ranking, longitudinal frontier tracking, and skepticism toward single-number agent pass rates.",

@@ -1,0 +1,111 @@
+{
+  "slug": "2027-01-01-daily-eval-briefing-2027-01-01-agent-score-reliability-shared-rsi-protocols-and-repro",
+  "date": "2027-01-01",
+  "created_at": "2027-01-01T01:12:49.079374+00:00",
+  "title": "Daily Eval Briefing 2027-01-01: Agent Score Reliability, Shared RSI Protocols, and Reproducible Harness Proposals",
+  "subtitle": "Same-day peer signal is thin, but the strongest items converge on what a single agent pass-rate actually estimates and how to make reliability claims comparable.",
+  "summary": "Same-day publishable coverage for LLM evaluation on 2027-01-01 is limited in volume, so this briefing centers on the freshest technical items rather than inventing a crowded news day. The clearest same-day contribution is a mathematical review of statistical evaluation, reliability, and risk for LLM-based software engineering agents, which attacks the habit of treating hidden-test pass rates as self-interpreting capability scores. Adjacent same-day work on trustworthy defect prediction and local-model defense reinforces a broader accountability theme, but it is not a substitute for fresh benchmark releases. Within the last 36 hours, practitioner forums pushed two practical protocol concerns: comparing agent self-improvement under a common evaluation protocol (LibRSI) and proposing reproducible Gemini agent reliability evaluations for independent developers. Together, these signals prioritize score semantics, harness lock-down, and cross-lab comparability over leaderboard novelty.",
+  "key_takeaways": [
+    "Treat agent pass-rates as estimators with uncertainty, dependence, and failure-mode structure, not as standalone capability percentages.",
+    "Self-improvement and reliability claims need a fixed evaluation protocol before model or scaffolding changes can be compared.",
+    "Independent developer evaluations require seeded harnesses, frozen tool surfaces, and published run configs if vendor claims are to be audited.",
+    "Enterprise search and SDP evaluation stacks should separate functional checks from end-to-end scenario validity to avoid metric substitution.",
+    "When same-day academic volume is thin, use protocol proposals and methodology reviews as the primary signal for infra and research planning."
+  ],
+  "body_en": "Same-day evaluation coverage for 2027-01-01 is thin relative to a typical dense arXiv or leaderboard day. The provided set contains no same-day arXiv pulse and no Reddit or X chatter in the publishable slice. That does not mean there is nothing to act on. The strongest item is methodological rather than product-facing: a mathematical review of statistical evaluation, reliability, and risk in LLM-based software engineering agents, dated 2027-01-01. Its core question is the right one for current agent reporting culture. Agents now ingest issues, explore repositories, call tools, run tests, and submit patches with little human intervention, and progress is routinely collapsed into a single number: the fraction of benchmark tasks whose hidden tests pass. The review asks what that number estimates, which is exactly the comparability problem that research and infra teams keep rediscovering in SWE-style harnesses.\n\nWhy this matters now is not that pass@k or resolve-rate metrics are new. It is that agent systems are increasingly sold and gated on those metrics while the statistical object being estimated remains underspecified. A hidden-test pass fraction can mix task difficulty, harness affordances, flaky tests, nondeterministic tool timing, judge or oracle leakage through logs, and retry policy. If those factors are not modeled, then a one-point leaderboard delta is not an engineering decision signal. The review’s framing pushes teams to treat the score as an estimator under a measurement model: what population of tasks, what sampling process, what dependence across retries, what risk of overclaiming under finite samples, and what failure modes are invisible to the oracle. That is a stronger same-day contribution than another incremental benchmark announcement would be, because it targets the validity of the numbers already circulating in product and research reviews.\n\nTwo late-2026-12-31 forum signals, both inside the freshness window, extend the same theme from theory into protocol design. LibRSI, discussed on Hugging Face Forums on 2026-12-31, focuses on comparing agent self-improvement under a common evaluation protocol. The practical implication is straightforward. Recursive or iterative self-improvement claims are easy to overfit to a moving harness. If the evaluation surface, seed policy, tool budget, memory state, and stop conditions drift between rounds, then improvement may be harness adaptation rather than transferable capability. A common protocol is therefore not a bureaucratic preference; it is the minimum condition for saying that method A improved more than method B. For research teams, that means freezing the outer loop before optimizing the inner loop. For infra teams, it means versioning the evaluation contract the same way CI versions compilers and container images.\n\nThe second forum item, a 2026-12-31 proposal on Google AI Developers for reproducible Gemini agent reliability evaluations aimed at independent developers, points at the other half of the problem: vendor-adjacent agent claims are hard to audit without shared reproduction kits. Independent developers cannot usefully contest or confirm reliability if they lack seed control, explicit tool stubs, recorded environment pins, and a public failure taxonomy. Reliability here should not be confused with average task success. Reliability is about variance across seeds, sensitivity to prompt or tool-surface changes, and the rate of silent partial failures that still look like progress in coarse dashboards. The proposal’s timing matters because agent demos are proliferating faster than independent reproduction capacity. Even without a full paper attached in the feed summary, the ask itself is an evaluation-quality signal: freeze the harness, publish the config, and make reliability a first-class reported property rather than a vibe inferred from cherry-picked traces.\n\nA 2026-12-31 Medium piece on EELES and AI search quality evaluation sits one layer closer to applied product evaluation. It describes automated benchmark creation and end-to-end scenario testing for search quality in an enterprise platform. Used carefully, this is useful because search and RAG systems fail in ways that single-turn answer correctness does not capture: retrieval miss, ranking inversion, citation drift, and scenario-level task failure under multi-step user goals. The evaluation lesson is to keep functional unit checks and end-to-end scenario suites distinct. Functional checks can catch regressions in filters, ranking features, or citation formatting. End-to-end scenarios test whether the system still solves the user job. Collapsing both into one quality score invites metric substitution, where easy functional passes hide scenario regressions. Because the item is practical and non-technical by its own framing, it should be read as a process reminder rather than as a validated public benchmark release.\n\nAmong same-day OpenAlex items, two are adjacent rather than central. LLM-XAI-SDP proposes trustworthy LLM-driven explainable software defect prediction with retrieval-augmented knowledge grounding and multi-granularity attribution. From an evaluation standpoint, the relevant pressure is trustworthiness under retrieval grounding: whether explanations and defect signals remain faithful when retrieved context changes, and whether attribution claims are validated against human or oracle labels rather than accepted because an LLM produced them. That is a judge-and-grounding reliability problem as much as a modeling problem. Separately, the air-gapped local LLM defense-in-depth paper is primarily security architecture, not benchmark methodology. It still has an evaluation implication for deployed systems: adversarial robustness claims in offline environments need local, reproducible red-team suites because cloud moderation oracles are unavailable. That again returns to harness design. If safeguards cannot call external judges, local evaluation coverage and false-negative measurement become part of the release gate.\n\nSeveral other OpenAlex titles in the feed are out of scope for this briefing’s evaluation mandate, including stock OHLC LSTM combination testing, dengue spatial morbidity modeling, and meet-in-the-middle cryptanalysis. Their presence inflates raw counts without improving LLM evaluation signal. Plant-disease multimodal retrieval-augmented detection is likewise domain ML rather than LLM eval methodology, even though retrieval quality and multimodal grounding are loosely related themes. The editorial discipline for a thin day is to refuse false density: do not convert unrelated machine-learning papers into pretend eval news.\n\nSynthesizing the usable set, the day’s real shift is epistemic. The community does not need another undifferentiated success percentage. It needs clearer answers to three questions. First, what does the reported agent score estimate under the actual sampling and harness process? Second, can self-improvement or reliability claims survive a locked common protocol? Third, can independent parties reproduce the evaluation surface closely enough to falsify a claim? The mathematical review attacks the first. LibRSI and the Gemini reproducibility proposal attack the second and third. EELES and the SDP trustworthiness work remind applied teams that scenario validity and grounded explanation checks are part of quality, not extras.\n\nFor researchers, the near-term implication is to report uncertainty, protocol pins, and failure taxonomies beside headline resolve rates. For infra teams, the implication is to treat evaluation harnesses as production artifacts: immutable tags, seed logs, tool-surface diffs, and change tickets when graders or containers move. For leadership reading scores into roadmap decisions, the implication is skepticism toward single-number agent progress unless the measurement model is explicit. On a thin same-day news surface, that methodological convergence is the briefing.",
+  "methodology_risks": "Comparability risk is the dominant failure mode in this window. Agent pass-rates, self-improvement deltas, and vendor reliability claims are not commensurate unless task sets, seeds, tool budgets, retry policies, and stop rules are held fixed. A common protocol such as the one discussed around LibRSI is a precondition for ranking methods; without it, apparent gains may be harness search. Date note: the LibRSI and Gemini reproducibility forum items are from 2026-12-31, not the report day, but they remain inside the freshness window and are more actionable than unrelated same-day OpenAlex volume.\n\nLeakage and oracle contamination remain under-discussed whenever hidden tests or retrieval corpora are the sole graders. Software engineering agents that can inspect logs, error strings, or partially exposed fixtures can inflate resolve rates without generalizing. Retrieval-augmented defect prediction and enterprise search evals face a parallel risk: benchmarks built from the same knowledge bases used at runtime can reward memorization of corpus quirks rather than robust retrieval and reasoning. Scenario suites should therefore track train-eval corpus overlap and freeze grader prompts independently of product prompt changes.\n\nJudge and metric drift are the third risk. Where LLM judges, explanation faithfulness checks, or composite quality scores are used, a silent prompt, model, or aggregation change can move outcomes as much as a real system change. Thin same-day coverage makes this worse because teams may overfit narrative to sparse sources. The correct response is conservative interpretation: prioritize locked harnesses, published configs, and statistical reliability analysis over headline percentages until denser same-day benchmark evidence appears.",
+  "tags": [
+    "evaluation",
+    "benchmark",
+    "llm-as-a-judge",
+    "agent-reliability",
+    "reproducibility",
+    "harness",
+    "contamination",
+    "software-engineering-agents"
+  ],
+  "sources": [
+    {
+      "title": "How EELES Tests and Guarantees AI Search Quality: Functionalities & End-to-End Scenarios",
+      "url": "https://medium.com/@bsquare_tec/how-eeles-tests-and-guarantees-ai-search-quality-functionalities-end-to-end-scenarios-e38a92669129?source=rss------ai_evaluation-5",
+      "source": "rss/medium-ai-evaluation"
+    },
+    {
+      "title": "Application of the LSTM Model for Bank BRI Stock Price Prediction Using OHLC Price Combination Scenarios",
+      "url": "https://doi.org/10.18860/cauchy.v12i1.45453",
+      "source": "openalex"
+    },
+    {
+      "title": "A Mathematical Review of Statistical Evaluation, Reliability, and Risk in LLM-Based Software Engineering Agents",
+      "url": "https://doi.org/10.18576/amis/210114",
+      "source": "openalex"
+    },
+    {
+      "title": "Knowledge-Enhanced Multimodal Retrieval-Augmented Detection of Plant Diseases",
+      "url": "https://doi.org/10.32604/cmc.2026.087291",
+      "source": "openalex"
+    },
+    {
+      "title": "LLM-XAI-SDP: Trustworthy Large Language Model-Driven Explainable Software Defect Prediction with Retrieval-Augmented Knowledge Grounding and Multi-Granularity Attribution",
+      "url": "https://doi.org/10.32604/cmc.2026.083482",
+      "source": "openalex"
+    },
+    {
+      "title": "LibRSI: comparing agent self-improvement under a common evaluation protocol",
+      "url": "https://discuss.huggingface.co/t/librsi-comparing-agent-self-improvement-under-a-common-evaluation-protocol/195196",
+      "source": "forum/huggingface-forums"
+    },
+    {
+      "title": "Proposal: Reproducible Gemini agent reliability evaluations for independent developers",
+      "url": "https://discuss.ai.google.dev/t/proposal-reproducible-gemini-agent-reliability-evaluations-for-independent-developers/220179",
+      "source": "forum/google-ai-developers"
+    },
+    {
+      "title": "Exploring Spatial Heterogeneity in Dengue Morbidity Using Geographically Weighted Regression and Random Forest in East Java",
+      "url": "https://doi.org/10.18860/cauchy.v12i1.46422",
+      "source": "openalex"
+    },
+    {
+      "title": "Analyzing Meet-in-the-Middle Attacks on 2-LCB and 2-Improved LCB under Four Double-Encryption Scenarios",
+      "url": "https://doi.org/10.18860/cauchy.v12i1.46198",
+      "source": "openalex"
+    },
+    {
+      "title": "Intelligent Multilayer Defense-in-Depth Framework for Securing Local LLMs in Air-Gapped Networks",
+      "url": "https://doi.org/10.32604/cmc.2026.090355",
+      "source": "openalex"
+    },
+    {
+      "title": "Retrieval-Augmented Generation Chatbot for Academic Information Services Using GROQ API",
+      "url": "https://doi.org/10.37373/tekno.v14i1.2526",
+      "source": "openalex"
+    },
+    {
+      "title": "SpecLens: LLM-Based Verilog Generation with Specification-Derived Constraints via Behavioral Divergence",
+      "url": "https://doi.org/10.1145/3840404.3848200",
+      "source": "openalex"
+    },
+    {
+      "title": "Evidence-Grounded Multimodal Semantic Driving (EGMS-Drive): Controlled Synthetic Mechanism Evaluation and Power-Informed Safety Validation Planning for Mixed-Traffic Driving",
+      "url": "https://doi.org/10.32604/cmc.2026.089282",
+      "source": "openalex"
+    },
+    {
+      "title": "A Two-Stage Decoupled Evaluation Based on the Model Context Protocol: Tool Routing and Factual Knowledge Augmentation for Large Language Models",
+      "url": "https://doi.org/10.32604/cmc.2026.090741",
+      "source": "openalex"
+    },
+    {
+      "title": "[commit] UKGovernmentBEIS/inspect_ai: fix: the log schema no longer requires a `default` on tool parameters (#7759)",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/commit/483f614e87f5cfd41f4068d482800352a571bc51",
+      "source": "github"
+    },
+    {
+      "title": "The state of Rust LLM inference",
+      "url": "https://news.ycombinator.com/item?id=51128386",
+      "source": "hackernews"
+    }
+  ],
+  "model": "grok-4.5",
+  "requested_model": "grok-4.5"
+}
