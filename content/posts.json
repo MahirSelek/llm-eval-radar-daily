@@ -1,5 +1,23 @@
 [
   {
+    "slug": "2027-01-02-daily-eval-briefing-2027-01-02-agent-score-reliability-rag-evidence-checks-and-harnes",
+    "title": "Daily Eval Briefing 2027-01-02: Agent Score Reliability, RAG Evidence Checks, and Harness Traceability",
+    "subtitle": "Same-day signal is thin; the strongest 36-hour material challenges single-number agent success rates, citation-looking RAG grades, and silent harness timeout semantics.",
+    "date": "2027-01-02",
+    "summary": "Fresh publishable coverage for 2027-01-02 is thin, so this briefing centers on the strongest evaluation-quality items from 2027-01-01 within the freshness window. A mathematical review of LLM software-engineering agents argues that pass-rate style scores obscure reliability, risk, and statistical meaning under tool-using, multi-step workflows. A same-window RAG evaluation case stresses a recurring failure mode: fluent answers with plausible citations can still rest on wrong evidence, so answer-only or surface-citation checks are insufficient release gates. An energy, water, and carbon inference benchmark extends evaluation beyond accuracy into operational cost accounting, while an Inspect AI sentinel fix shows how harness semantics for unanswered sidecar questions can change what a run is allowed to claim. Together, the signal favors protocol completeness over headline metrics: define what a score estimates, what evidence must be verified, and which harness events invalidate comparability.",
+    "key_takeaways": [
+      "Treat agent pass rates as incomplete summaries unless accompanied by uncertainty, failure-mode accounting, and explicit claims about what hidden-test success does and does not measure.",
+      "For RAG systems, score evidence faithfulness separately from answer fluency; citation presence is not proof that the cited span supports the claim.",
+      "Add resource-footprint metrics (energy, water, carbon) to eval reports when comparing models or serving stacks, because accuracy-only leaderboards hide operational tradeoffs.",
+      "Version and changelog harness behavior that affects timeouts, unanswered sidecar questions, and sentinel cards; otherwise cross-run comparisons quietly mix different stopping rules.",
+      "Prefer multi-axis scorecards over single-number ship gates when agents can pass tests while remaining statistically fragile or evidence-misaligned."
+    ],
+    "source_count": 16,
+    "model": "grok-4.5",
+    "created_at": "2027-01-01T23:21:37.503716+00:00",
+    "post_path": "content/posts/2027-01-02-daily-eval-briefing-2027-01-02-agent-score-reliability-rag-evidence-checks-and-harnes.json"
+  },
+  {
     "slug": "2027-01-01-daily-eval-briefing-2027-01-01-agent-score-reliability-shared-rsi-protocols-and-repro",
     "title": "Daily Eval Briefing 2027-01-01: Agent Score Reliability, Shared RSI Protocols, and Reproducible Harness Proposals",
     "subtitle": "Same-day peer signal is thin, but the strongest items converge on what a single agent pass-rate actually estimates and how to make reliability claims comparable.",

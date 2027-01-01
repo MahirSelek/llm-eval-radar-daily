@@ -1,0 +1,111 @@
+{
+  "slug": "2027-01-02-daily-eval-briefing-2027-01-02-agent-score-reliability-rag-evidence-checks-and-harnes",
+  "date": "2027-01-02",
+  "created_at": "2027-01-01T23:21:37.503716+00:00",
+  "title": "Daily Eval Briefing 2027-01-02: Agent Score Reliability, RAG Evidence Checks, and Harness Traceability",
+  "subtitle": "Same-day signal is thin; the strongest 36-hour material challenges single-number agent success rates, citation-looking RAG grades, and silent harness timeout semantics.",
+  "summary": "Fresh publishable coverage for 2027-01-02 is thin, so this briefing centers on the strongest evaluation-quality items from 2027-01-01 within the freshness window. A mathematical review of LLM software-engineering agents argues that pass-rate style scores obscure reliability, risk, and statistical meaning under tool-using, multi-step workflows. A same-window RAG evaluation case stresses a recurring failure mode: fluent answers with plausible citations can still rest on wrong evidence, so answer-only or surface-citation checks are insufficient release gates. An energy, water, and carbon inference benchmark extends evaluation beyond accuracy into operational cost accounting, while an Inspect AI sentinel fix shows how harness semantics for unanswered sidecar questions can change what a run is allowed to claim. Together, the signal favors protocol completeness over headline metrics: define what a score estimates, what evidence must be verified, and which harness events invalidate comparability.",
+  "key_takeaways": [
+    "Treat agent pass rates as incomplete summaries unless accompanied by uncertainty, failure-mode accounting, and explicit claims about what hidden-test success does and does not measure.",
+    "For RAG systems, score evidence faithfulness separately from answer fluency; citation presence is not proof that the cited span supports the claim.",
+    "Add resource-footprint metrics (energy, water, carbon) to eval reports when comparing models or serving stacks, because accuracy-only leaderboards hide operational tradeoffs.",
+    "Version and changelog harness behavior that affects timeouts, unanswered sidecar questions, and sentinel cards; otherwise cross-run comparisons quietly mix different stopping rules.",
+    "Prefer multi-axis scorecards over single-number ship gates when agents can pass tests while remaining statistically fragile or evidence-misaligned."
+  ],
+  "body_en": "Same-day coverage for 2027-01-02 is thin. The useful evaluation signal arrives mainly from 2027-01-01 items inside the freshness window, and those items converge on one practical theme: evaluation quality is failing at the level of what a number is allowed to mean, not at the level of missing another leaderboard.\n\nThe clearest methodological anchor is the open literature review published 2027-01-01 on statistical evaluation, reliability, and risk for LLM-based software engineering agents. The piece frames a familiar industry habit with unusual precision. Agents now read issues, explore repositories, call tools, run suites, and submit patches, yet progress is routinely collapsed into the fraction of benchmark tasks whose hidden tests pass. The review’s core question is what that fraction actually estimates. For evaluation teams, that question is not academic. A single success rate mixes task difficulty, harness affordances, retry policy, tool reliability, and test-suite coverage into one scalar. Without a statistical reading of reliability and risk, teams can over-interpret small absolute gains, under-weight rare but severe failure modes, and treat hidden-test pass as a proxy for engineering competence rather than as a conditional outcome under a specific protocol.\n\nThat matters now because agent benchmarks are increasingly used as release and procurement evidence. If the estimated quantity is only “probability of eventually producing a patch that satisfies the suite under this harness,” then claims about general coding ability, robustness under distribution shift, or safe autonomy are already overreaching. The review’s usefulness for practitioners is therefore less about new datasets and more about discipline: report what is measured, what is censored, how variance is handled, and which risks remain invisible to unit-test oracles. Infra teams should translate that into scorecards that separate outcome success from process reliability, cost of retries, and sensitivity to harness settings.\n\nA second same-window item, the Medium RAG evaluation case dated 2027-01-01, sharpens a complementary failure mode. The title states the problem cleanly: the answer can sound right while the evidence is wrong, including cases where a citation looks correct. This is an evaluation design issue, not a UX complaint. Many RAG gates still privilege final-answer correctness, BLEU-like overlap, or “has citation” checks. Those checks miss a high-severity class of errors where the system retrieves a near-miss document, quotes a plausible span, and then asserts a claim the span does not support. From a validity standpoint, that is leakage of trust into surface form. From a product standpoint, it is exactly the failure users cannot detect without domain expertise.\n\nThe operational implication is to split RAG evaluation into at least three layers. First, retrieval relevance against a labeled or adjudicated evidence set. Second, attribution faithfulness: does the cited evidence entail, contradict, or merely decorate the claim. Third, answer utility under task success criteria. Collapsing those layers into one judge score recreates the agent-score problem in a different costume. LLM-as-a-judge can help at scale, but only if the rubric forces evidence checking rather than fluency preference. Otherwise judge drift will systematically reward confident, well-cited wrongness.\n\nA third fresh signal comes from the CACM-linked energy, water, and carbon benchmarking discussion highlighted on Hacker News on 2027-01-01. Accuracy-centric evaluation remains necessary, but it is no longer sufficient for comparing inference stacks. Resource footprints are not side notes when teams choose models, context lengths, decoding strategies, or serving regions. Benchmarking energy, water, and carbon for LLM inference pushes evaluation toward multi-objective reporting: quality per watt, quality per unit water, and quality under carbon constraints. The methodological caution is standardization. Without shared workload definitions, hardware assumptions, and measurement boundaries, footprint numbers can become as incomparable as unversioned agent harness scores. Still, including these axes now is better than pretending that equal task accuracy implies equal operational cost.\n\nHarness hygiene appears in a concrete Inspect AI commit from 2027-01-01: a sentinel fix so an ACP card reports when a sidecar’s question expired unanswered. This looks small, and it is small as code, but it is large as evaluation semantics. Unanswered sidecar interactions are a classic silent confound. If a run continues, times out, or is scored without a clear record that a required human or auxiliary question expired, later readers cannot tell whether the agent failed, the protocol aborted, or the harness papered over missing supervision. Making expiration visible improves reproducibility and auditability. It also protects comparability: two “identical” eval jobs are not comparable if one silently drops unanswered sidecar prompts and the other records them as protocol violations.\n\nTaken together, the 36-hour window does not deliver a new headline benchmark so much as a correction to evaluation epistemology. The agent-score review challenges single-number summaries for tool-using systems. The RAG case challenges answer-sounding correctness without evidence entailment. The footprint benchmark challenges quality-only comparisons. The Inspect sentinel change challenges hidden harness state. For researchers, the priority is to publish protocols that state estimands, uncertainty, and evidence requirements. For infra teams, the priority is to version harnesses, retain traces of unanswered or expired interactions, and refuse ship gates that depend on fluent outputs or opaque pass rates alone.\n\nItems outside this eval-quality spine were deprioritized. Several OpenAlex records in the feed are domain papers with weak or no connection to LLM evaluation methodology, and some carry later nominal dates that place them outside the report day’s news claim. SpecLens and academic RAG chatbot papers remain interesting as application contexts, but they are not the freshest same-window drivers of evaluation validity for 2027-01-02. The briefing therefore stays with the items that most directly affect benchmark design, judge reliability, leakage of trust into citations, harness change control, and reproducibility under realistic agent and RAG workloads.\n\nThe practical synthesis for the next reporting cycle is straightforward. Do not ask only whether a system passed. Ask whether the score estimates a well-defined quantity, whether evidence was verified rather than merely attached, whether resource cost was measured under a declared protocol, and whether the harness recorded the events that would invalidate a fair comparison. On a thin same-day news day, that checklist is the signal.",
+  "methodology_risks": "Comparability risk is highest when teams treat pass rates, citation rates, or single judge scores as interchangeable across harness versions. Agent success fractions are especially fragile because hidden-test outcomes depend on tool access, retry budgets, timeout policy, and whether unanswered sidecar questions are treated as failures, skips, or invisible non-events. Without versioned protocols and explicit censored-case handling, day-over-day gains can reflect harness drift rather than model improvement.\n\nLeakage and trust leakage are distinct but related. Classic contamination is still a concern for public coding and RAG corpora, but the fresher failure mode in this window is evaluative leakage: systems earn credit from fluent answers or plausible citations even when supporting evidence is wrong. LLM judges that are not forced to check entailment between claim and cited span will amplify that bias. Resource benchmarks introduce a parallel reporting risk if measurement boundaries are undeclared, enabling selective footprint claims that cannot be reproduced.\n\nJudge and oracle drift remain central. Unit tests and answer keys miss process risk; LLM judges can miss evidence errors; harness sentinels can fail to surface expired interactions. The mitigation is multi-signal scoring with retained traces: outcome, evidence faithfulness, uncertainty or reliability intervals, resource cost, and harness event logs. Any briefing or release memo that omits those dimensions should be treated as incomplete rather than authoritative.",
+  "tags": [
+    "evaluation",
+    "benchmark",
+    "llm-as-a-judge",
+    "agent-reliability",
+    "rag-evaluation",
+    "harness-reproducibility",
+    "contamination-leakage",
+    "resource-benchmarking"
+  ],
+  "sources": [
+    {
+      "title": "Application of the LSTM Model for Bank BRI Stock Price Prediction Using OHLC Price Combination Scenarios",
+      "url": "https://doi.org/10.18860/cauchy.v12i1.45453",
+      "source": "openalex"
+    },
+    {
+      "title": "How Hungry Is AI? Benchmarking Energy, Water, Carbon Footprint of LLM Inference",
+      "url": "https://cacm.acm.org/research/how-hungry-is-ai-benchmarking-energy-water-and-carbon-footprint-of-llm-inference/",
+      "source": "hackernews"
+    },
+    {
+      "title": "When the Answer Sounds Right but the Evidence Is Wrong: A RAG Evaluation Case",
+      "url": "https://medium.com/@sabita2025/when-the-answer-sounds-right-but-the-evidence-is-wrong-a-rag-evaluation-case-2585d835198e?source=rss------llm_evaluation-5",
+      "source": "rss/medium-llm-evaluation"
+    },
+    {
+      "title": "Uncertainty Quantification for Large-Scale Deep Neural Networks via Post-StoNet Modeling",
+      "url": "https://doi.org/10.5705/ss.202024.0294",
+      "source": "openalex"
+    },
+    {
+      "title": "Exploring Spatial Heterogeneity in Dengue Morbidity Using Geographically Weighted Regression and Random Forest in East Java",
+      "url": "https://doi.org/10.18860/cauchy.v12i1.46422",
+      "source": "openalex"
+    },
+    {
+      "title": "Analyzing Meet-in-the-Middle Attacks on 2-LCB and 2-Improved LCB under Four Double-Encryption Scenarios",
+      "url": "https://doi.org/10.18860/cauchy.v12i1.46198",
+      "source": "openalex"
+    },
+    {
+      "title": "Retrieval-Augmented Generation Chatbot for Academic Information Services Using GROQ API",
+      "url": "https://doi.org/10.37373/tekno.v14i1.2526",
+      "source": "openalex"
+    },
+    {
+      "title": "SpecLens: LLM-Based Verilog Generation with Specification-Derived Constraints via Behavioral Divergence",
+      "url": "https://doi.org/10.1145/3840404.3848200",
+      "source": "openalex"
+    },
+    {
+      "title": "[commit] UKGovernmentBEIS/inspect_ai: fix(sentinel): an ACP card says when a sidecar's question expired unanswered (#7221)",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/commit/4fa9c916f1a9657aa6903559430e4c25cf8f6107",
+      "source": "github"
+    },
+    {
+      "title": "A Mathematical Review of Statistical Evaluation, Reliability, and Risk in LLM-Based Software Engineering Agents",
+      "url": "https://doi.org/10.18576/amis/210114",
+      "source": "openalex"
+    },
+    {
+      "title": "Knowledge-Enhanced Multimodal Retrieval-Augmented Detection of Plant Diseases",
+      "url": "https://doi.org/10.32604/cmc.2026.087291",
+      "source": "openalex"
+    },
+    {
+      "title": "Why Every New AI Model Wins Its Own Benchmark Chart",
+      "url": "https://medium.com/@prabhakaran_arivalagan/why-every-new-ai-model-wins-its-own-benchmark-chart-667880159046?source=rss------llm_evaluation-5",
+      "source": "rss/medium-llm-evaluation"
+    },
+    {
+      "title": "Why Every New AI Model Wins Its Own Benchmark Chart",
+      "url": "https://medium.com/@prabhakaran_arivalagan/why-every-new-ai-model-wins-its-own-benchmark-chart-667880159046?source=rss------llm_benchmark-5",
+      "source": "rss/medium-llm-benchmark"
+    },
+    {
+      "title": "What a Benchmark Score Leaves Out",
+      "url": "https://ojaashampiholi.medium.com/what-a-benchmark-score-leaves-out-97b367333a00?source=rss------ai_evaluation-5",
+      "source": "rss/medium-ai-evaluation"
+    },
+    {
+      "title": "Intelligent Multilayer Defense-in-Depth Framework for Securing Local LLMs in Air-Gapped Networks",
+      "url": "https://doi.org/10.32604/cmc.2026.090355",
+      "source": "openalex"
+    },
+    {
+      "title": "Evidence-Grounded Multimodal Semantic Driving (EGMS-Drive): Controlled Synthetic Mechanism Evaluation and Power-Informed Safety Validation Planning for Mixed-Traffic Driving",
+      "url": "https://doi.org/10.32604/cmc.2026.089282",
+      "source": "openalex"
+    }
+  ],
+  "model": "grok-4.5",
+  "requested_model": "grok-4.5"
+}
